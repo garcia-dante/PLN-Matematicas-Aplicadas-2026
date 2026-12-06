@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clase 07 · Bifurcaciones</title>
+  <style>
+    :root{--ink:#17212b;--muted:#52606d;--paper:#f7f5ef;--card:#fff;--line:#ccd4dc;--blue:#16697a;--green:#087f5b;--orange:#b93815;--violet:#5146a5;--gold:#f2c14e;--shadow:0 12px 30px #17212b16}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+    .skip-link{position:fixed;left:12px;top:-80px;z-index:20;background:#fff;padding:10px;border:2px solid var(--ink)}.skip-link:focus{top:12px}
+    aside{position:fixed;inset:0 auto 0 0;width:250px;padding:24px 18px;overflow:auto;background:#153744;color:#fff}aside h1{margin:.1rem 0;font-size:1.45rem}aside p{color:#d8e8eb;margin:.2rem 0 1rem}nav{display:grid;gap:3px}nav a{color:#fff;text-decoration:none;padding:7px 9px;border-radius:7px}nav a:hover,nav a:focus{background:#ffffff1f;outline:2px solid #fff}#fullscreen{width:100%;margin-top:18px;background:transparent;color:#fff;border-color:#fff}
+    main{max-width:1500px;margin-left:250px;padding:28px 34px 80px}section{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);margin:0 0 28px;padding:28px;scroll-margin-top:16px}h2{font-size:clamp(1.65rem,3vw,2.45rem);line-height:1.15;margin:.2rem 0 1rem}h3{margin:.3rem 0}.eyebrow{text-transform:uppercase;letter-spacing:.09em;color:var(--blue);font-weight:800;font-size:.78rem}.hero{padding:48px 36px;background:linear-gradient(135deg,#fff 45%,#e3f0ef)}.hero h2{font-size:clamp(2rem,5vw,4.3rem)}
+    .question,.prompt,.warning,.definition{padding:15px 17px;border-radius:10px;margin:14px 0}.question{background:#fff3cd;border-left:6px solid var(--gold);font-size:1.12rem;font-weight:650}.prompt{background:#e8f1f3;border-left:6px solid var(--blue)}.warning{background:#fce9e3;border-left:6px solid var(--orange)}.definition{background:#eeeafd;border-left:6px solid var(--violet)}
+    .flow,.procedure,.legend{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.flow span,.procedure span{background:#e8f1f3;border:1px solid #b7ced4;border-radius:999px;padding:8px 12px;font-weight:700}.procedure span:not(:last-child)::after{content:"  →";color:var(--blue)}
+    button{border:2px solid var(--blue);border-radius:8px;background:var(--blue);color:#fff;padding:9px 13px;font:inherit;font-weight:750;cursor:pointer}button.secondary{background:#fff;color:var(--blue)}button[aria-pressed="true"]{background:var(--gold);border-color:#735b0a;color:#211b09}button:focus,input:focus{outline:3px solid #f2c14e;outline-offset:2px}
+    .prediction-controls{display:flex;gap:8px;flex-wrap:wrap}.lab{border:1px solid var(--line);border-radius:13px;padding:16px;margin-top:16px;background:#fbfcfd}.controls{display:grid;grid-template-columns:minmax(240px,1fr) auto;gap:14px;align-items:end;margin-bottom:14px}.controls label{display:grid;gap:6px}.inline{display:flex;justify-content:space-between;gap:18px}.controls input{width:100%}.triple{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.panel{min-width:0}.panel h3{font-size:1rem}.canvas-wrap{position:relative}canvas{display:block;width:100%;aspect-ratio:4/3;background:#fff;border:2px solid var(--line);border-radius:9px}.readout{margin-top:12px;padding:10px 12px;background:#edf3f4;border-radius:8px;min-height:46px}.legend{font-size:.84rem;color:var(--muted);margin:8px 0}.legend span{display:inline-flex;align-items:center;gap:5px}.key{width:28px;height:0;border-top:4px solid var(--green)}.key.unstable{border-top:4px dashed var(--orange)}.symbol{font-weight:900;color:var(--ink)}.hidden-note{padding:25px;border:2px dashed var(--violet);border-radius:9px;text-align:center;background:#f7f5ff}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.card{border:1px solid var(--line);border-radius:10px;padding:14px;background:#fff}.equation{font:700 1.18rem/1.5 Georgia,serif;text-align:center;padding:11px;background:#f5f6f8;border-radius:8px}.important{font-size:1.2rem;text-align:center;font-weight:850;border:3px solid var(--orange);padding:14px;border-radius:10px}.slow-layout{display:grid;grid-template-columns:minmax(0,2fr) minmax(250px,1fr);gap:16px}table{border-collapse:collapse;width:100%;font-size:.9rem}caption{font-weight:750;margin-bottom:6px}th,td{border:1px solid var(--line);padding:7px;text-align:right}th:first-child,td:first-child{text-align:left}tbody tr:nth-child(even){background:#f2f5f6}
+    [hidden]{display:none!important}@media(max-width:1150px){.triple{grid-template-columns:1fr 1fr}.triple .panel:last-child{grid-column:1/-1}.cards{grid-template-columns:1fr 1fr}}@media(max-width:800px){aside{position:static;width:auto}nav{grid-template-columns:1fr 1fr}main{margin:0;padding:16px}section{padding:20px}.triple,.cards,.slow-layout{grid-template-columns:1fr}.triple .panel:last-child{grid-column:auto}.controls{grid-template-columns:1fr}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}@media print{aside,.skip-link,button{display:none!important}main{margin:0;max-width:none;padding:0}section{box-shadow:none;break-inside:avoid}[hidden]{display:block!important}}
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <aside>
+    <h1>Clase 07</h1><p>Bifurcaciones</p>
+    <nav aria-label="Escenas de la clase">
+      <a href="#inicio">Pregunta central</a><a href="#recuperacion">1. Recuperar</a><a href="#familia">2. Un parámetro</a><a href="#silla">3. Descubrir</a><a href="#diagrama">4. Construir</a><a href="#definicion">5. Nombrar</a><a href="#procedimiento">6. Procedimiento</a><a href="#transcritica">7. Intercambiar</a><a href="#pitchfork">8. Simetría</a><a href="#lento">9. Enlentecer</a><a href="#transferencia">10. Transferir</a>
+    </nav>
+    <button id="fullscreen" class="secondary" type="button">Pantalla completa</button>
+  </aside>
+  <main id="contenido">
+    <section id="inicio" class="hero">
+      <div class="eyebrow">Métodos numéricos para EDOs · 2027-1</div>
+      <h2>Del retrato de fase al diagrama</h2>
+      <div class="question">¿Cómo cambia cualitativamente la dinámica cuando modificamos un parámetro del modelo?</div>
+      <div class="flow" aria-label="Ruta pedagógica"><span>pregunta</span><span>predicción</span><span>visualización</span><span>interpretación</span></div>
+    </section>
+
+    <section id="recuperacion">
+      <div class="eyebrow">0–8 min · Herramientas conocidas</div><h2>Primero: ¿qué sabemos para un parámetro fijo?</h2>
+      <div class="question">Para <span class="equation">x′ = x(1 − x)</span>, ¿dónde están los equilibrios, hacia dónde apunta el flujo y cuál es estable?</div>
+      <button id="recoveryButton" type="button" aria-expanded="false" aria-controls="recoveryReveal">Revelar recuperación</button>
+      <div id="recoveryReveal" class="definition" hidden><p><strong>Equilibrio:</strong> f(x<sup>∗</sup>) = 0. <strong>Flujo:</strong> el signo de f indica si x aumenta o disminuye. Para un equilibrio hiperbólico, f′(x<sup>∗</sup>) &lt; 0 implica estabilidad local y f′(x<sup>∗</sup>) &gt; 0 implica inestabilidad local.</p><p><strong>Conexión con la clase anterior:</strong> la palabra <em>local</em> importa. En varias dimensiones, una dirección propia estable describe la tangente local de la variedad estable; no debe confundirse automáticamente con la separatriz global.</p></div>
+      <button id="stabilityButton" class="secondary" type="button" aria-expanded="false" aria-controls="stabilityDerivation">¿Por qué importa el signo de f′(x*)?</button>
+      <div id="stabilityDerivation" class="definition" hidden>
+        <h3>Derivación: seguir una perturbación pequeña</h3>
+        <p>Sea x* un equilibrio, de modo que f(x*) = 0. Si perturbamos ligeramente el estado y escribimos <strong>x = x* + η</strong>, entonces x′ = η′ y la ecuación se convierte en η′ = f(x* + η).</p>
+        <div class="procedure" aria-label="Linealización alrededor de un equilibrio"><span>x = x* + η</span><span>η′ = f(x* + η)</span><span>η′ ≈ f′(x*)η</span><span>η(t) ≈ η(0)e<sup>f′(x*)t</sup></span></div>
+        <p>La aproximación central viene de Taylor:</p>
+        <div class="equation">f(x* + η) = f(x*) + f′(x*)η + O(η²) ≈ f′(x*)η</div>
+        <p>Como f(x*) = 0, el primer término desaparece. Para perturbaciones pequeñas, el término lineal domina y basta estudiar la ecuación η′ = f′(x*)η.</p>
+        <div class="cards">
+          <div class="card"><h3>f′(x*) &lt; 0</h3><p>El factor e<sup>f′(x*)t</sup> decae. La perturbación η(t) tiende a cero: las trayectorias cercanas regresan al equilibrio.</p></div>
+          <div class="card"><h3>f′(x*) &gt; 0</h3><p>El factor e<sup>f′(x*)t</sup> crece. La perturbación se amplifica: las trayectorias cercanas se alejan del equilibrio.</p></div>
+          <div class="card"><h3>f′(x*) = 0</h3><p>El término lineal desaparece. La linealización no decide y debemos mirar términos de orden superior o la familia completa.</p></div>
+        </div>
+        <div class="warning"><strong>Lectura geométrica.</strong> Si f cruza el eje con pendiente negativa, a la izquierda de x* tenemos f(x) &gt; 0 y a la derecha f(x) &lt; 0: ambas flechas apuntan hacia x*. Con pendiente positiva ocurre lo contrario.</div>
+        <p class="important">El signo de f′(x*) no es una regla arbitraria: indica si una perturbación pequeña se corrige o se amplifica.</p>
+      </div>
+    </section>
+
+    <section id="familia">
+      <div class="eyebrow">8–15 min · Cambiar la pregunta</div><h2>Ahora estudiamos una familia</h2>
+      <div class="equation">x′ = f(x; μ)</div>
+      <div class="cards"><div class="card"><h3>Posición</h3><p>¿Los equilibrios se mueven al variar μ?</p></div><div class="card"><h3>Cantidad</h3><p>¿Pueden aparecer o desaparecer?</p></div><div class="card"><h3>Estabilidad</h3><p>¿Puede cambiar sin desaparecer una rama?</p></div></div>
+      <p class="important">μ es un parámetro: μ no es tiempo.</p>
+    </section>
+
+    <section id="silla">
+      <div class="eyebrow">15–30 min · Silla-nodo</div><h2>Descubrir antes de nombrar</h2>
+      <div class="equation">x′ = μ − x<sup>2</sup></div>
+      <div class="prompt"><strong>Predice:</strong> ¿cuántos equilibrios esperas para μ = −1, μ = 0 y μ = 1?<div class="prediction-controls" role="group" aria-label="Predicción para silla-nodo"><button type="button" data-prediction="silla" aria-pressed="false">Siempre cero</button><button type="button" data-prediction="silla" aria-pressed="false">Cambian con μ</button><button type="button" data-prediction="silla" aria-pressed="false">Siempre dos</button></div><div id="saddlePrediction" class="readout" aria-live="polite">Elige o formula una predicción y después mueve el control.</div></div>
+      <div class="lab" id="saddleLab">
+        <div class="controls"><label><span class="inline"><span>Parámetro μ</span><strong id="saddleValue">−1.00</strong></span><input id="saddleMu" type="range" min="-1.2" max="1.2" step="0.05" value="-1"></label><button id="saddleReveal" type="button" class="secondary" aria-expanded="false" aria-controls="saddleDiagram">Construir diagrama completo</button></div>
+        <div class="triple"><div class="panel"><h3>A. Campo f(x; μ)</h3><canvas id="saddleField" role="img" aria-label="Gráfica de mu menos x al cuadrado" aria-describedby="saddleReadout"></canvas></div><div class="panel"><h3>B. Línea de fase</h3><canvas id="saddlePhase" role="img" aria-label="Línea de fase de la silla-nodo" aria-describedby="saddleReadout"></canvas></div><div class="panel"><h3>C. Diagrama (μ, x*)</h3><div id="saddleDiagram" hidden><canvas id="saddleBif" role="img" aria-label="Diagrama de bifurcación silla-nodo" aria-describedby="parameterWarning"></canvas></div><div id="saddleCover" class="hidden-note">Analiza primero casos particulares. El diagrama completo aún no se revela.</div></div></div>
+        <div class="legend" aria-label="Convención de estabilidad"><span><i class="key"></i> estable: línea continua, ●</span><span><i class="key unstable"></i> inestable: línea discontinua, □</span><span><b class="symbol">◆</b> no hiperbólico</span></div><div id="saddleReadout" class="readout" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section id="diagrama">
+      <div class="eyebrow">30–42 min · Reunir retratos</div><h2>Cada punto resume un sistema de la familia</h2>
+      <div class="procedure" aria-label="Construcción del primer diagrama"><span>resolver μ − x² = 0</span><span>obtener x<sup>∗</sup> = ±√μ</span><span>ubicar (μ, x<sup>∗</sup>)</span><span>clasificar cada rama</span></div>
+      <p id="parameterWarning" class="warning"><strong>No es una película temporal.</strong> El eje horizontal del diagrama es μ. Una rama no es x(t): cada punto representa un equilibrio de un sistema distinto dentro de la familia.</p>
+    </section>
+
+    <section id="definicion">
+      <div class="eyebrow">42–48 min · Después del fenómeno</div><h2>Ahora sí: demos nombre al cambio</h2>
+      <button id="definitionButton" type="button" aria-expanded="false" aria-controls="definitionReveal">Revelar definición operativa</button>
+      <div id="definitionReveal" class="definition" hidden><strong>Bifurcación:</strong> cambio cualitativo en la dinámica producido al variar un parámetro. En la silla-nodo observamos 0 → 1 no hiperbólico → 2 equilibrios.</div>
+      <div class="warning"><strong>Cuidado:</strong> f<sub>x</sub>(x<sup>∗</sup>; μ) = 0 sólo dice que el equilibrio no es hiperbólico y que la linealización no decide. Hay que investigar la familia; no es una prueba automática de bifurcación.</div>
+    </section>
+
+    <section id="procedimiento">
+      <div class="eyebrow">Una estrategia reusable</div><h2>No son tres dibujos para memorizar</h2>
+      <div class="procedure" aria-label="Procedimiento central"><span>f(x; μ)</span><span>f(x*; μ) = 0</span><span>x*(μ)</span><span>f<sub>x</sub>(x*; μ)</span><span>estabilidad</span><span>diagrama</span></div>
+      <p>Usaremos exactamente esta cadena en los dos ejemplos siguientes.</p>
+    </section>
+
+    <section id="transcritica">
+      <div class="eyebrow">48–60 min · Transcrítica</div><h2>¿Qué cambia si las dos ramas siguen existiendo?</h2>
+      <div class="equation">x′ = μx − x<sup>2</sup> = x(μ − x)</div>
+      <div class="prompt"><strong>Predice:</strong> las ramas x<sup>∗</sup> = 0 y x<sup>∗</sup> = μ existen a ambos lados de cero. ¿Qué puede cambiar?</div>
+      <button class="reveal-lab" data-target="transLab" type="button" aria-expanded="false" aria-controls="transLab">Probar la predicción</button>
+      <div class="lab" id="transLab" hidden><div class="controls"><label><span class="inline"><span>Parámetro μ</span><strong id="transValue">−0.80</strong></span><input id="transMu" type="range" min="-1.2" max="1.2" step="0.05" value="-0.8"></label></div><div class="triple"><div class="panel"><h3>A. Campo f(x; μ)</h3><canvas id="transField" role="img" aria-label="Gráfica de mu por x menos x al cuadrado" aria-describedby="transReadout"></canvas></div><div class="panel"><h3>B. Línea de fase</h3><canvas id="transPhase" role="img" aria-label="Línea de fase transcrítica" aria-describedby="transReadout"></canvas></div><div class="panel"><h3>C. Diagrama (μ, x*)</h3><canvas id="transBif" role="img" aria-label="Diagrama de bifurcación transcrítica" aria-describedby="transReadout"></canvas></div></div><div class="legend"><span><i class="key"></i> estable: continua, ●</span><span><i class="key unstable"></i> inestable: discontinua, □</span><span><b class="symbol">◆</b> no hiperbólico</span></div><div id="transReadout" class="readout" aria-live="polite"></div></div>
+    </section>
+
+    <section id="pitchfork">
+      <div class="eyebrow">60–72 min · Pitchfork supercrítica</div><h2>La geometría puede revelar simetría</h2>
+      <div class="equation">x′ = μx − x<sup>3</sup> = x(μ − x<sup>2</sup>)</div>
+      <div class="prompt"><strong>Predice:</strong> si f(−x; μ) = −f(x; μ), ¿qué simetría esperas en las ramas que aparecen?</div>
+      <button class="reveal-lab" data-target="pitchLab" type="button" aria-expanded="false" aria-controls="pitchLab">Explorar la simetría</button>
+      <div class="lab" id="pitchLab" hidden><div class="controls"><label><span class="inline"><span>Parámetro μ</span><strong id="pitchValue">−0.80</strong></span><input id="pitchMu" type="range" min="-1.2" max="1.2" step="0.05" value="-0.8"></label></div><div class="triple"><div class="panel"><h3>A. Campo f(x; μ)</h3><canvas id="pitchField" role="img" aria-label="Gráfica de mu por x menos x al cubo" aria-describedby="pitchReadout"></canvas></div><div class="panel"><h3>B. Línea de fase</h3><canvas id="pitchPhase" role="img" aria-label="Línea de fase pitchfork supercrítica" aria-describedby="pitchReadout"></canvas></div><div class="panel"><h3>C. Diagrama (μ, x*)</h3><canvas id="pitchBif" role="img" aria-label="Diagrama de pitchfork supercrítica" aria-describedby="pitchReadout"></canvas></div></div><div class="legend"><span><i class="key"></i> estable: continua, ●</span><span><i class="key unstable"></i> inestable: discontinua, □</span><span><b class="symbol">◆</b> no hiperbólico</span></div><div id="pitchReadout" class="readout" aria-live="polite"></div></div>
+    </section>
+
+    <section id="lento">
+      <div class="eyebrow">72–82 min · Predicción local + verificación numérica</div><h2>Cerca del punto crítico, atraer puede tomar mucho tiempo</h2>
+      <div class="equation">x<sup>∗</sup>(μ) = √μ, &nbsp; λ(μ) = −2√μ, &nbsp; τ = 1/|λ|</div>
+      <div class="question">Si sólo observamos hasta T = 10, ¿una distancia todavía visible demuestra que la trayectoria no converge?</div>
+      <div class="warning"><strong>Qué muestra este panel:</strong> las curvas son la predicción lineal local <span class="equation">|x−x*|≈|x(0)−x*|e<sup>−|λ|t</sup></span>. No son una integración de Euler. El laboratorio contrasta después esta predicción con trayectorias numéricas de la EDO no lineal.</div>
+      <button id="slowReveal" type="button" aria-expanded="false" aria-controls="slowBlock">Comparar tiempos característicos</button>
+      <div id="slowBlock" class="slow-layout" hidden><div><canvas id="slowCanvas" role="img" aria-label="Predicción lineal de la distancia al equilibrio para cuatro valores de mu" aria-describedby="slowInterpretation"></canvas><div class="legend"><span><i class="key"></i> misma separación inicial</span><span><i class="key unstable"></i> ventana T = 10</span></div></div><table><caption>Escalas locales en la rama estable</caption><thead><tr><th scope="col">μ</th><th scope="col">|λ|</th><th scope="col">τ</th><th scope="col">distancia relativa en T=10</th></tr></thead><tbody id="slowTable"></tbody></table></div>
+      <div id="slowInterpretation" class="readout" aria-live="polite">Predice antes de revelar. Se conservarán la separación inicial y la misma ventana temporal en la aproximación lineal.</div>
+    </section>
+
+    <section id="transferencia">
+      <div class="eyebrow">82–90 min · Transferencia</div><h2>¿Qué harías con una familia que nunca has visto?</h2>
+      <div class="equation">x′ = μ + x − x<sup>3</sup></div>
+      <ol><li>Resuelve f(x<sup>∗</sup>; μ) = 0 o describe cómo buscarías sus ramas.</li><li>Evalúa f<sub>x</sub> sobre cada rama.</li><li>Localiza candidatos no hiperbólicos sin llamarlos automáticamente bifurcaciones.</li><li>Bosqueja (μ, x<sup>∗</sup>) y distingue estabilidad.</li><li>Interpreta el cambio cualitativo y separa argumento matemático de evidencia numérica.</li></ol>
+      <p class="important">f = 0 → ramas → estabilidad → diagrama → interpretación</p>
+    </section>
+  </main>
+  <script>
+    "use strict";
+    const colors={ink:"#17212b",muted:"#52606d",line:"#ccd4dc",blue:"#16697a",stable:"#087f5b",unstable:"#b93815",nonhyper:"#5146a5",current:"#d49a00"};
+    const EPS=1e-9;
+    const $=id=>document.getElementById(id);
+    function toggle(button,target,openText,closedText){const show=target.hidden;target.hidden=!show;button.setAttribute("aria-expanded",String(show));button.textContent=show?openText:closedText;return show}
+    $("recoveryButton").onclick=()=>toggle($("recoveryButton"),$("recoveryReveal"),"Ocultar recuperación","Revelar recuperación");
+    $("stabilityButton").onclick=()=>toggle($("stabilityButton"),$("stabilityDerivation"),"Ocultar derivación","¿Por qué importa el signo de f′(x*)?");
+    $("definitionButton").onclick=()=>toggle($("definitionButton"),$("definitionReveal"),"Ocultar definición","Revelar definición operativa");
+    document.querySelectorAll('[data-prediction="silla"]').forEach(button=>button.onclick=()=>{document.querySelectorAll('[data-prediction="silla"]').forEach(other=>other.setAttribute("aria-pressed","false"));button.setAttribute("aria-pressed","true");$("saddlePrediction").textContent=`Predicción registrada: ${button.textContent}. Ahora contrástala con μ.`});
+    $("fullscreen").onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
+
+    function setup(canvas){const rect=canvas.getBoundingClientRect(),ratio=window.devicePixelRatio||1,width=Math.max(280,rect.width||360),height=width*.75;canvas.width=width*ratio;canvas.height=height*ratio;canvas.style.height=`${height}px`;const ctx=canvas.getContext("2d");ctx.setTransform(ratio,0,0,ratio,0,0);return{ctx,width,height}}
+    function axes(canvas,range,labels){const{ctx,width,height}=setup(canvas),p={left:50,right:width-15,top:34,bottom:height-45};const X=v=>p.left+(v-range.xmin)/(range.xmax-range.xmin)*(p.right-p.left),Y=v=>p.bottom-(v-range.ymin)/(range.ymax-range.ymin)*(p.bottom-p.top);ctx.fillStyle="#fff";ctx.fillRect(0,0,width,height);ctx.strokeStyle=colors.line;ctx.lineWidth=1;ctx.strokeRect(p.left,p.top,p.right-p.left,p.bottom-p.top);ctx.font="12px system-ui";ctx.fillStyle=colors.muted;ctx.textAlign="center";for(let i=0;i<=4;i++){const v=range.xmin+i*(range.xmax-range.xmin)/4;ctx.fillText(v.toFixed(1),X(v),p.bottom+17)}ctx.textAlign="right";for(let i=0;i<=4;i++){const v=range.ymin+i*(range.ymax-range.ymin)/4;ctx.fillText(v.toFixed(1),p.left-6,Y(v)+4)}if(range.ymin<=0&&range.ymax>=0){ctx.strokeStyle="#8794a0";ctx.beginPath();ctx.moveTo(p.left,Y(0));ctx.lineTo(p.right,Y(0));ctx.stroke()}if(range.xmin<=0&&range.xmax>=0){ctx.beginPath();ctx.moveTo(X(0),p.top);ctx.lineTo(X(0),p.bottom);ctx.stroke()}ctx.fillStyle=colors.ink;ctx.font="600 13px system-ui";ctx.textAlign="center";ctx.fillText(labels.x,(p.left+p.right)/2,height-8);ctx.save();ctx.translate(14,(p.top+p.bottom)/2);ctx.rotate(-Math.PI/2);ctx.fillText(labels.y,0,0);ctx.restore();return{ctx,X,Y,width,height,p}}
+    function path(chart,points,color,width=2.5,dash=[]){const valid=points.filter(point=>Number.isFinite(point[0])&&Number.isFinite(point[1]));if(!valid.length)return;chart.ctx.save();chart.ctx.strokeStyle=color;chart.ctx.lineWidth=width;chart.ctx.setLineDash(dash);chart.ctx.beginPath();valid.forEach((point,index)=>(index?chart.ctx.lineTo(chart.X(point[0]),chart.Y(point[1])):chart.ctx.moveTo(chart.X(point[0]),chart.Y(point[1]))));chart.ctx.stroke();chart.ctx.restore()}
+    function marker(ctx,x,y,type){ctx.save();ctx.translate(x,y);ctx.lineWidth=2.5;if(type==="estable"){ctx.fillStyle=colors.stable;ctx.strokeStyle=colors.ink;ctx.beginPath();ctx.arc(0,0,6,0,2*Math.PI);ctx.fill();ctx.stroke()}else if(type==="inestable"){ctx.fillStyle="#fff";ctx.strokeStyle=colors.unstable;ctx.strokeRect(-6,-6,12,12)}else{ctx.fillStyle=colors.nonhyper;ctx.strokeStyle=colors.ink;ctx.beginPath();ctx.moveTo(0,-8);ctx.lineTo(8,0);ctx.lineTo(0,8);ctx.lineTo(-8,0);ctx.closePath();ctx.fill();ctx.stroke()}ctx.restore()}
+    function arrow(ctx,x,y,direction,length=30){ctx.save();ctx.translate(x,y);ctx.strokeStyle=colors.ink;ctx.fillStyle=colors.ink;ctx.lineWidth=2;const signedLength=length*direction;ctx.beginPath();ctx.moveTo(-signedLength/2,0);ctx.lineTo(signedLength/2,0);ctx.stroke();ctx.beginPath();ctx.moveTo(signedLength/2,0);ctx.lineTo(signedLength/2-7*direction,-5);ctx.lineTo(signedLength/2-7*direction,5);ctx.closePath();ctx.fill();ctx.restore()}
+    const models={
+      saddle:{f:(x,mu)=>mu-x*x,ylim:[-4,2],roots:mu=>mu<-EPS?[]:Math.abs(mu)<=EPS?[[0,"no_hiperbolico"]]:[[-Math.sqrt(mu),"inestable"],[Math.sqrt(mu),"estable"]]},
+      trans:{f:(x,mu)=>mu*x-x*x,ylim:[-5,2],roots:mu=>Math.abs(mu)<=EPS?[[0,"no_hiperbolico"]]:[[0,mu<0?"estable":"inestable"],[mu,mu<0?"inestable":"estable"]]},
+      pitch:{f:(x,mu)=>mu*x-x*x*x,ylim:[-6,6],roots:mu=>Math.abs(mu)<=EPS?[[0,"no_hiperbolico"]]:mu<0?[[0,"estable"]]:[[-Math.sqrt(mu),"estable"],[0,"inestable"],[Math.sqrt(mu),"estable"]]}
+    };
+    function drawField(canvas,model,mu){const chart=axes(canvas,{xmin:-1.6,xmax:1.6,ymin:model.ylim[0],ymax:model.ylim[1]},{x:"estado x",y:"f(x; μ)"}),points=[];for(let i=0;i<=240;i++){const x=-1.6+3.2*i/240;points.push([x,model.f(x,mu)])}path(chart,points,colors.blue,3);model.roots(mu).forEach(([root,type])=>marker(chart.ctx,chart.X(root),chart.Y(0),type))}
+    function drawPhase(canvas,model,mu){const chart=axes(canvas,{xmin:-1.6,xmax:1.6,ymin:-1,ymax:1},{x:"estado x",y:"línea de fase"});const y=chart.Y(0);chart.ctx.strokeStyle=colors.ink;chart.ctx.lineWidth=2;chart.ctx.beginPath();chart.ctx.moveTo(chart.p.left,y);chart.ctx.lineTo(chart.p.right,y);chart.ctx.stroke();const roots=model.roots(mu).map(([root])=>root).filter(root=>root>-1.6&&root<1.6).sort((a,b)=>a-b),cuts=[-1.6,...roots,1.6];for(let i=0;i<cuts.length-1;i++){const left=cuts[i],right=cuts[i+1];if(right-left<0.04)continue;const x=(left+right)/2,value=model.f(x,mu);if(Math.abs(value)>EPS){const pixelWidth=Math.abs(chart.X(right)-chart.X(left)),length=Math.min(30,Math.max(10,pixelWidth*.45));arrow(chart.ctx,chart.X(x),y,value>0?1:-1,length)}}model.roots(mu).forEach(([root,type])=>marker(chart.ctx,chart.X(root),y,type))}
+    function branch(chart,fn,a,b,type){const points=[];for(let i=0;i<=160;i++){const mu=a+(b-a)*i/160;points.push([mu,fn(mu)])}path(chart,points,type==="estable"?colors.stable:colors.unstable,3,type==="estable"?[]:[8,6])}
+    function drawBif(canvas,name,mu){const chart=axes(canvas,{xmin:-1.2,xmax:1.2,ymin:-1.35,ymax:1.35},{x:"parámetro μ (no tiempo)",y:"equilibrio x*"});if(name==="saddle"){branch(chart,m=>Math.sqrt(m),0,1.2,"estable");branch(chart,m=>-Math.sqrt(m),0,1.2,"inestable")}if(name==="trans"){branch(chart,()=>0,-1.2,0,"estable");branch(chart,()=>0,0,1.2,"inestable");branch(chart,m=>m,-1.2,0,"inestable");branch(chart,m=>m,0,1.2,"estable")}if(name==="pitch"){branch(chart,()=>0,-1.2,0,"estable");branch(chart,()=>0,0,1.2,"inestable");branch(chart,m=>Math.sqrt(m),0,1.2,"estable");branch(chart,m=>-Math.sqrt(m),0,1.2,"estable")}chart.ctx.save();chart.ctx.strokeStyle=colors.current;chart.ctx.lineWidth=2;chart.ctx.beginPath();chart.ctx.moveTo(chart.X(mu),chart.p.top);chart.ctx.lineTo(chart.X(mu),chart.p.bottom);chart.ctx.stroke();chart.ctx.restore();marker(chart.ctx,chart.X(0),chart.Y(0),"no_hiperbolico");models[name].roots(mu).forEach(([root,type])=>marker(chart.ctx,chart.X(mu),chart.Y(root),type))}
+    function signed(value){return(Math.abs(value)<EPS?0:value).toFixed(2).replace("-","−")}
+    function description(name,mu){const roots=models[name].roots(mu);if(!roots.length)return`μ = ${signed(mu)}: no hay equilibrios reales en esta familia.`;return`μ = ${signed(mu)}: ${roots.length} equilibrio${roots.length===1?"":"s"}: ${roots.map(([x,type])=>`x*=${signed(x)} (${type==="no_hiperbolico"?"no hiperbólico":type})`).join("; ")}.`}
+    const labs={saddle:{slider:$("saddleMu"),value:$("saddleValue"),field:$("saddleField"),phase:$("saddlePhase"),bif:$("saddleBif"),readout:$("saddleReadout")},trans:{slider:$("transMu"),value:$("transValue"),field:$("transField"),phase:$("transPhase"),bif:$("transBif"),readout:$("transReadout")},pitch:{slider:$("pitchMu"),value:$("pitchValue"),field:$("pitchField"),phase:$("pitchPhase"),bif:$("pitchBif"),readout:$("pitchReadout")}};
+    function drawLab(name){const lab=labs[name],mu=+lab.slider.value;lab.value.textContent=signed(mu);drawField(lab.field,models[name],mu);drawPhase(lab.phase,models[name],mu);if(name!=="saddle"||!$("saddleDiagram").hidden)drawBif(lab.bif,name,mu);lab.readout.textContent=description(name,mu)}
+    Object.entries(labs).forEach(([name,lab])=>lab.slider.addEventListener("input",()=>drawLab(name)));
+    $("saddleReveal").onclick=()=>{const show=toggle($("saddleReveal"),$("saddleDiagram"),"Ocultar diagrama completo","Construir diagrama completo");$("saddleCover").hidden=show;if(show)drawLab("saddle")};
+    document.querySelectorAll(".reveal-lab").forEach(button=>button.onclick=()=>{const target=$(button.dataset.target),show=toggle(button,target,"Ocultar visualización","Probar la predicción");if(show)drawLab(button.dataset.target==="transLab"?"trans":"pitch")});
+    function drawSlow(){const chart=axes($("slowCanvas"),{xmin:0,xmax:30,ymin:0,ymax:.26},{x:"tiempo t",y:"distancia linealizada |x−x*|"}),mus=[1,.1,.01,.001],palette=["#087f5b","#16697a","#b93815","#5146a5"];$("slowTable").innerHTML="";mus.forEach((mu,index)=>{const rate=2*Math.sqrt(mu),tau=1/rate,points=[];for(let i=0;i<=240;i++){const t=30*i/240;points.push([t,.25*Math.exp(-rate*t)])}path(chart,points,palette[index],3,index?[6,3]:[]);const row=document.createElement("tr");row.innerHTML=`<th scope="row">${mu}</th><td>${rate.toFixed(4)}</td><td>${tau.toFixed(3)}</td><td>${Math.exp(-rate*10).toFixed(4)}</td>`;$("slowTable").append(row)});chart.ctx.save();chart.ctx.strokeStyle=colors.unstable;chart.ctx.setLineDash([8,6]);chart.ctx.lineWidth=2;chart.ctx.beginPath();chart.ctx.moveTo(chart.X(10),chart.p.top);chart.ctx.lineTo(chart.X(10),chart.p.bottom);chart.ctx.stroke();chart.ctx.restore()}
+    $("slowReveal").onclick=()=>{const show=toggle($("slowReveal"),$("slowBlock"),"Ocultar comparación","Comparar tiempos característicos");if(show){drawSlow();$("slowInterpretation").textContent="La aproximación lineal predice que, al acercarse μ a cero por la derecha, |λ| disminuye y τ aumenta. Una distancia visible en T=10 es compatible con convergencia lenta. El laboratorio verifica después esta predicción integrando la EDO no lineal con Euler."}else $("slowInterpretation").textContent="Predice antes de revelar. Se conservarán la separación inicial y la misma ventana temporal en la aproximación lineal."};
+    let pending=false;function redraw(){drawLab("saddle");if(!$("transLab").hidden)drawLab("trans");if(!$("pitchLab").hidden)drawLab("pitch");if(!$("slowBlock").hidden)drawSlow();pending=false}function requestRedraw(){if(!pending){pending=true;requestAnimationFrame(redraw)}}if("ResizeObserver" in window){const observer=new ResizeObserver(requestRedraw);document.querySelectorAll("canvas").forEach(canvas=>observer.observe(canvas))}else addEventListener("resize",requestRedraw);drawLab("saddle");
+  </script>
+</body>
+</html>
