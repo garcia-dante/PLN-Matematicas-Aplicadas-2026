@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Expresiones Regulares</title>
+  <style>
+    :root{--ink:#17212b;--muted:#52606d;--paper:#f7f5ef;--card:#fff;--line:#ccd4dc;--blue:#16697a;--green:#087f5b;--orange:#b93815;--violet:#5146a5;--gold:#f2c14e;--shadow:0 12px 30px #17212b16}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+    .skip-link{position:fixed;left:12px;top:-80px;z-index:20;background:#fff;padding:10px;border:2px solid var(--ink)}.skip-link:focus{top:12px}
+    aside{position:fixed;inset:0 auto 0 0;width:250px;padding:24px 18px;overflow:auto;background:#153744;color:#fff}aside h1{margin:.1rem 0;font-size:1.45rem}aside p{color:#d8e8eb;margin:.2rem 0 1rem}nav{display:grid;gap:3px}nav a{color:#fff;text-decoration:none;padding:7px 9px;border-radius:7px}nav a:hover,nav a:focus{background:#ffffff1f;outline:2px solid #fff}
+    main{max-width:1500px;margin-left:250px;padding:28px 34px 80px}section{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);margin:0 0 28px;padding:28px;scroll-margin-top:16px}h2{font-size:clamp(1.65rem,3vw,2.45rem);line-height:1.15;margin:.2rem 0 1rem}h3{margin:.3rem 0}.eyebrow{text-transform:uppercase;letter-spacing:.09em;color:var(--blue);font-weight:800;font-size:.78rem}.hero{padding:48px 36px;background:linear-gradient(135deg,#fff 45%,#e3f0ef)}.hero h2{font-size:clamp(2rem,5vw,4.3rem)}
+    .question,.prompt,.warning,.definition{padding:15px 17px;border-radius:10px;margin:14px 0}.question{background:#fff3cd;border-left:6px solid var(--gold);font-size:1.12rem;font-weight:650}.prompt{background:#e8f1f3;border-left:6px solid var(--blue)}.warning{background:#fce9e3;border-left:6px solid var(--orange)}.definition{background:#eeeafd;border-left:6px solid var(--violet)}
+    .procedure{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.procedure span{background:#e8f1f3;border:1px solid #b7ced4;border-radius:999px;padding:8px 12px;font-weight:700}.procedure span:not(:last-child)::after{content:"  →";color:var(--blue)}
+    button{border:2px solid var(--blue);border-radius:8px;background:var(--blue);color:#fff;padding:9px 13px;font:inherit;font-weight:750;cursor:pointer}button.secondary{background:#fff;color:var(--blue)}button:focus{outline:3px solid #f2c14e;outline-offset:2px}
+    .equation{font:700 1.18rem/1.5 Georgia,serif;text-align:center;padding:11px;background:#f5f6f8;border-radius:8px}.important{font-size:1.2rem;text-align:center;font-weight:850;border:3px solid var(--orange);padding:14px;border-radius:10px}
+    [hidden]{display:none!important}@media(max-width:1150px){aside{position:static;width:auto}nav{grid-template-columns:1fr 1fr}main{margin:0;padding:16px}section{padding:20px}}@media print{aside,.skip-link,button{display:none!important}main{margin:0;max-width:none;padding:0}section{box-shadow:none;break-inside:avoid}}
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <aside>
+    <h1>Expresiones Regulares</h1><p>Pattern matching en texto</p>
+    <nav aria-label="Secciones">
+      <a href="#inicio">¿Qué son?</a>
+      <a href="#basicos">Patrones básicos</a>
+      <a href="#avanzados">Patrones avanzados</a>
+      <a href="#aplicaciones">Aplicaciones en PLN</a>
+      <a href="#justificacion">Justificación matemática</a>
+      <a href="#referencias">Referencias</a>
+    </nav>
+  </aside>
+  <main id="contenido">
+    <section id="inicio" class="hero">
+      <div class="eyebrow">PLN · 2026</div>
+      <h2>Expresiones Regulares</h2>
+      <div class="question">¿Cómo podemos buscar patrones específicos en texto de manera eficiente?</div>
+    </section>
+
+    <section id="definicion">
+      <h2>¿Qué son las expresiones regulares?</h2>
+      <div class="definition">
+        <strong>Expresión Regular (Regex):</strong> Es una secuencia de caracteres que define un patrón de búsqueda. Permite encontrar, reemplazar o validar texto que cumple con ciertas reglas.
+      </div>
+      <div class="important">Las regex son una herramienta poderosa para procesamiento de texto, preprocesamiento y extracción de información.</div>
+    </section>
+
+    <section id="basicos">
+      <div class="eyebrow">Patrones básicos</div>
+      <h2>Caracteres y cuantificadores</h2>
+      <table>
+        <caption>Caracteres especiales comunes</caption>
+        <thead>
+          <tr><th>Símbolo</th><th>Significado</th><th>Ejemplo</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>.</td><td>Cualquier carácter</td><td>a.c → abc, a1c, a@c</td></tr>
+          <tr><td>^</td><td>Inicio de línea</td><td>^Hola → líneas que empiezan con "Hola"</td></tr>
+          <tr><td>$</td><td>Fin de línea</td><td>mundo$ → líneas que terminan con "mundo"</td></tr>
+          <tr><td>*</td><td>Cero o más veces</td><td>ab* → a, ab, abb, abbb...</td></tr>
+          <tr><td>+</td><td>Una o más veces</td><td>ab+ → ab, abb, abbb...</td></tr>
+          <tr><td>?</td><td>Cero o una vez</td><td>ab? → a, ab</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="clases">
+      <div class="eyebrow">Clases de caracteres</div>
+      <h2>Grupos de caracteres</h2>
+      <table>
+        <caption>Clases predefinidas</caption>
+        <thead>
+          <tr><th>Clase</th><th>Significado</th><th>Ejemplo</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>[a-z]</td><td>Letras minúsculas</td><td>Encuentra cualquier letra minúscula</td></tr>
+          <tr><td>[A-Z]</td><td>Letras mayúsculas</td><td>Encuentra cualquier letra mayúscula</td></tr>
+          <tr><td>[0-9]</td><td>Dígitos</td><td>Encuentra cualquier número</td></tr>
+          <tr><td>\d</td><td>Dígito</td><td>Equivalente a [0-9]</td></tr>
+          <tr><td>\w</td><td>Carácter de palabra</td><td>Letras, números y _</td></tr>
+          <tr><td>\s</td><td>Espacio en blanco</td><td>Espacios, tabs, nuevas líneas</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="avanzados">
+      <div class="eyebrow">Patrones avanzados</div>
+      <h2>Grupos y alternativas</h2>
+      <div class="definition">
+        <strong>Grupos:</strong> Paréntesis () que agrupan parte del patrón para capturar o aplicar operadores.
+      </div>
+      <div class="definition">
+        <strong>Alternativas:</strong> El símbolo | significa "o".
+      </div>
+      <div class="prompt">
+        <strong>Ejemplos:</strong><br>
+        (gato|perro) → encuentra "gato" o "perro"<br>
+        (\d{3})-(\d{4}) → formato de teléfono como 123-4567
+      </div>
+    </section>
+
+    <section id="aplicaciones">
+      <div class="eyebrow">Aplicaciones en PLN</div>
+      <h2>¿Para qué usamos regex en PLN?</h2>
+      <ul>
+        <li><strong>Extracción de datos:</strong> Emails, URLs, fechas, números de teléfono</li>
+        <li><strong>Limpieza de texto:</strong> Eliminar caracteres especiales, HTML tags</li>
+        <li><strong>Validación:</strong> Verificar formatos (Código postal, RFC, etc.)</li>
+        <li><strong>Tokenización personalizada:</strong> Dividir texto según patrones específicos</li>
+        <li><strong>Reemplazo:</strong> Normalizar abreviaturas, correcciones ortográficas</li>
+      </ul>
+    </section>
+
+    <section id="ejemplos">
+      <div class="eyebrow">Ejemplos prácticos</div>
+      <h2>Patrones útiles en PLN</h2>
+      <div class="prompt">
+        <strong>Email:</strong> [\w\.-]+@[\w\.-]+\.\w+<br>
+        <strong>URL:</strong> https?://[\w\.-]+\.\w+<br>
+        <strong>Número de teléfono:</strong> \d{3}-\d{3}-\d{4}<br>
+        <strong>Fecha (DD/MM/YYYY):</strong> \d{2}/\d{2}/\d{4}
+      </div>
+      <div class="warning">
+        <strong>Nota:</strong> Las regex pueden volverse muy complejas. Es importante probarlas y documentarlas bien.
+      </div>
+    </section>
+
+    <section id="justificacion">
+      <div class="eyebrow">Justificación Matemática</div>
+      <h2>¿Por qué funcionan las expresiones regulares?</h2>
+      
+      <h3>Autómatas Finitos</h3>
+      <div class="definition">
+        Las expresiones regulares corresponden a autómatas finitos deterministas (DFA). Cada regex puede compilarse a un DFA que acepta exactamente el lenguaje descrito.
+      </div>
+      <div class="equation">L(regex) = L(DFA)</div>
+      <p>Esta equivalencia teórica garantiza que el matching es O(n) donde n es la longitud del texto, ya que un DFA procesa cada carácter una vez.</p>
+      
+      <h3>Complejidad computacional</h3>
+      <div class="prompt">
+        <strong>Compilación:</strong> O(|regex|) donde |regex| es la longitud del patrón<br>
+        <strong>Matching:</strong> O(|texto|) para autómatas compilados<br>
+        <strong>Backtracking (regex NFA):</strong> O(|regex| × |texto|) en peor caso
+      </div>
+      <p>La complejidad depende de la implementación. Motores modernos como PCRE usan backtracking con optimizaciones.</p>
+      
+      <h3>Jerarquía de Chomsky</h3>
+      <div class="definition">
+        Las regex (lenguajes regulares) están en el nivel más bajo de la jerarquía de Chomsky. No pueden expresar lenguajes context-free como anidamiento arbitrario.
+      </div>
+      <div class="equation">L_regulares ⊂ L_context-free ⊂ L_context-sensitive ⊂ L_recursivamente enumerable</div>
+      
+      <h3>Operaciones regulares</h3>
+      <div class="equation">Si A, B son regulales, entonces:</div>
+      <ul>
+        <li>A ∪ B (unión) es regular</li>
+        <li>A · B (concatenación) es regular</li>
+        <li>A* (clausura de Kleene) es regular</li>
+      </ul>
+      <p>Estas operaciones corresponden a |, concatenación y * en regex.</p>
+      
+      <h3>Limitaciones</h3>
+      <div class="warning">
+        No se puede con regex verificar paréntesis balanceados a profundidad arbitraria: aⁿbⁿ no es regular. Se requiere un pushdown automaton (context-free).
+      </div>
+    </section>
+
+    <section id="referencias">
+      <div class="eyebrow">Referencias</div>
+      <h2>Fuentes consultadas</h2>
+      <ul>
+        <li>Friedl, J. E. F. (2006). <em>Mastering Regular Expressions</em> (3rd ed.). O'Reilly Media.</li>
+        <li>Hopcroft, J. E., Motwani, R., & Ullman, J. D. (2006). <em>Introduction to Automata Theory, Languages, and Computation</em> (3rd ed.). Pearson. Capítulo 3.</li>
+        <li>Thompson, K. (1968). "Programming Techniques: Regular expression search algorithm". <em>Communications of the ACM</em>, 11(6), 419-422.</li>
+        <li>Cox, R. (2007). "Regular Expression Matching Can Be Simple And Fast". <em>swtch.com</em>.</li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>

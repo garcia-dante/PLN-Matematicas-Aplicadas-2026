@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Introducción al PLN</title>
+  <style>
+    :root{--ink:#17212b;--muted:#52606d;--paper:#f7f5ef;--card:#fff;--line:#ccd4dc;--blue:#16697a;--green:#087f5b;--orange:#b93815;--violet:#5146a5;--gold:#f2c14e;--shadow:0 12px 30px #17212b16}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+    .skip-link{position:fixed;left:12px;top:-80px;z-index:20;background:#fff;padding:10px;border:2px solid var(--ink)}.skip-link:focus{top:12px}
+    aside{position:fixed;inset:0 auto 0 0;width:250px;padding:24px 18px;overflow:auto;background:#153744;color:#fff}aside h1{margin:.1rem 0;font-size:1.45rem}aside p{color:#d8e8eb;margin:.2rem 0 1rem}nav{display:grid;gap:3px}nav a{color:#fff;text-decoration:none;padding:7px 9px;border-radius:7px}nav a:hover,nav a:focus{background:#ffffff1f;outline:2px solid #fff}
+    main{max-width:1500px;margin-left:250px;padding:28px 34px 80px}section{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);margin:0 0 28px;padding:28px;scroll-margin-top:16px}h2{font-size:clamp(1.65rem,3vw,2.45rem);line-height:1.15;margin:.2rem 0 1rem}h3{margin:.3rem 0}.eyebrow{text-transform:uppercase;letter-spacing:.09em;color:var(--blue);font-weight:800;font-size:.78rem}.hero{padding:48px 36px;background:linear-gradient(135deg,#fff 45%,#e3f0ef)}.hero h2{font-size:clamp(2rem,5vw,4.3rem)}
+    .question,.prompt,.warning,.definition{padding:15px 17px;border-radius:10px;margin:14px 0}.question{background:#fff3cd;border-left:6px solid var(--gold);font-size:1.12rem;font-weight:650}.prompt{background:#e8f1f3;border-left:6px solid var(--blue)}.warning{background:#fce9e3;border-left:6px solid var(--orange)}.definition{background:#eeeafd;border-left:6px solid var(--violet)}
+    .procedure{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.procedure span{background:#e8f1f3;border:1px solid #b7ced4;border-radius:999px;padding:8px 12px;font-weight:700}.procedure span:not(:last-child)::after{content:"  →";color:var(--blue)}
+    button{border:2px solid var(--blue);border-radius:8px;background:var(--blue);color:#fff;padding:9px 13px;font:inherit;font-weight:750;cursor:pointer}button.secondary{background:#fff;color:var(--blue)}button:focus{outline:3px solid #f2c14e;outline-offset:2px}
+    .equation{font:700 1.18rem/1.5 Georgia,serif;text-align:center;padding:11px;background:#f5f6f8;border-radius:8px}.important{font-size:1.2rem;text-align:center;font-weight:850;border:3px solid var(--orange);padding:14px;border-radius:10px}
+    [hidden]{display:none!important}@media(max-width:1150px){aside{position:static;width:auto}nav{grid-template-columns:1fr 1fr}main{margin:0;padding:16px}section{padding:20px}}@media print{aside,.skip-link,button{display:none!important}main{margin:0;max-width:none;padding:0}section{box-shadow:none;break-inside:avoid}}
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <aside>
+    <h1>Introducción al PLN</h1><p>Procesamiento de Lenguaje Natural</p>
+    <nav aria-label="Secciones">
+      <a href="#inicio">¿Qué es el PLN?</a>
+      <a href="#historia">Historia</a>
+      <a href="#aplicaciones">Aplicaciones</a>
+      <a href="#desafios">Desafíos</a>
+      <a href="#justificacion">Justificación matemática</a>
+      <a href="#referencias">Referencias</a>
+    </nav>
+  </aside>
+  <main id="contenido">
+    <section id="inicio" class="hero">
+      <div class="eyebrow>PLN · 2026</div>
+      <h2>¿Qué es el Procesamiento de Lenguaje Natural?</h2>
+      <div class="question">¿Cómo pueden las computadoras entender, interpretar y generar lenguaje humano?</div>
+    </section>
+
+    <section id="definicion">
+      <h2>Definición</h2>
+      <div class="definition">
+        <strong>Procesamiento de Lenguaje Natural (PLN):</strong> Es el campo de la inteligencia artificial que se enfoca en la interacción entre computadoras y el lenguaje humano. Permite que las máquinas comprendan, interpreten y generen texto de manera que sea útil y significativa.
+      </div>
+      <div class="important">El PLN combina la lingüística con la ciencia de la computación y el aprendizaje automático.</div>
+    </section>
+
+    <section id="historia">
+      <div class="eyebrow">Historia del PLN</div>
+      <h2>Evolución histórica</h2>
+      <div class="procedure" aria-label="Evolución del PLN">
+        <span>1950s: Reglas</span>
+        <span>1960s-70s: Sistemas simbólicos</span>
+        <span>1980s-90s: Estadística</span>
+        <span>2000s: Machine Learning</span>
+        <span>2010s: Deep Learning</span>
+        <span>2020s: Transformers</span>
+      </div>
+      <div class="warning">
+        <strong>Punto clave:</strong> La transición de sistemas basados en reglas explícitas a sistemas basados en datos permitió que el PLN manejara la complejidad y ambigüedad del lenguaje real.
+      </div>
+    </section>
+
+    <section id="aplicaciones">
+      <div class="eyebrow">Aplicaciones del PLN</div>
+      <h2>¿Dónde se usa el PLN hoy?</h2>
+      <div class="question">¿Qué aplicaciones de PLN usas diariamente?</div>
+      <ul>
+        <li><strong>Traducción automática:</strong> Google Translate, DeepL</li>
+        <li><strong>Asistentes virtuales:</strong> Siri, Alexa, Google Assistant</li>
+        <li><strong>Análisis de sentimientos:</strong> Opiniones en redes sociales</li>
+        <li><strong>Búsqueda de información:</strong> Google, Bing</li>
+        <li><strong>Resumen automático:</strong> Generación de resúmenes</li>
+        <li><strong>Chatbots:</strong> Atención al cliente automatizada</li>
+        <li><strong>Reconocimiento de voz:</strong> Dictado por voz</li>
+      </ul>
+    </section>
+
+    <section id="desafios">
+      <div class="eyebrow">Desafíos del PLN</div>
+      <h2>¿Por qué es difícil el PLN?</h2>
+      <div class="question">¿Qué hace que el lenguaje humano sea tan complejo para las máquinas?</div>
+      <div class="cards">
+        <div class="card"><h3>Ambigüedad</h3><p>Las palabras pueden tener múltiples significados según el contexto.</p></div>
+        <div class="card"><h3>Sarcasmo e ironía</h3><p>El significado opuesto al literal es difícil de detectar.</p></div>
+        <div class="card"><h3>Variedad lingüística</h3><p>Diferentes dialectos, jerga y evolución del lenguaje.</p></div>
+        <div class="card"><h3>Contexto</h3><p>El significado depende del contexto amplio, no solo de la frase.</p></div>
+      </div>
+    </section>
+
+    <section id="componentes">
+      <div class="eyebrow">Componentes del PLN</div>
+      <h2>Áreas principales</h2>
+      <div class="procedure" aria-label="Pipeline de PLN">
+        <span>Tokenización</span>
+        <span>Preprocesamiento</span>
+        <span>Representación</span>
+        <span>Modelado</span>
+        <span>Generación</span>
+      </div>
+      <p>El PLN requiere entender tanto la estructura sintáctica como el significado semántico del lenguaje.</p>
+    </section>
+
+    <section id="justificacion">
+      <div class="eyebrow">Justificación Matemática</div>
+      <h2>¿Por qué requiere matemáticas el PLN?</h2>
+      
+      <h3>Lenguaje como sistema probabilístico</h3>
+      <div class="definition">
+        El lenguaje puede modelarse como un proceso estocástico donde cada palabra sigue una distribución de probabilidad condicional.
+      </div>
+      <div class="equation">P(wₙ | w₁, w₂, ..., wₙ₋₁)</div>
+      <p>Esta formulación matemática permite aplicar teoría de probabilidades y estadística para modelar y generar lenguaje.</p>
+      
+      <h3>Complejidad del lenguaje</h3>
+      <div class="equation">|V|ⁿ</div>
+      <p>El número de posibles secuencias de longitud n crece exponencialmente con el tamaño del vocabulario |V|. Esta explosión combinatoria justifica la necesidad de modelos probabilísticos que generalizan.</p>
+      
+      <h3>Entropía del lenguaje</h3>
+      <div class="definition">
+        La entropía mide la incertidumbre o "sorpresa" promedio del lenguaje.
+      </div>
+      <div class="equation">H(L) = -Σ P(s) log₂ P(s)</div>
+      <p>Donde la suma es sobre todas las secuencias posibles s. La entropía perplejidad mide qué tan bien un modelo predice el lenguaje: PP = 2^H.</p>
+      
+      <h3>Estructura algebraica del lenguaje</h3>
+      <div class="definition">
+        Las transformaciones de texto pueden verse como operaciones en espacios vectoriales.
+      </div>
+      <div class="equation">f: Σ* → ℝᵈ</div>
+      <p>Donde Σ* es el conjunto de todas las cadenas sobre el alfabeto Σ. Esta perspectiva permite aplicar álgebra lineal, análisis y optimización al lenguaje.</p>
+      
+      <h3>Teoría de la información</h3>
+      <div class="equation">I(X; Y) = H(X) - H(X|Y)</div>
+      <p>La información mutua mide cuánta información una variable Y (contexto) proporciona sobre X (palabra objetivo). Esto fundamenta tareas como predicción de palabras y modelado de lenguaje.</p>
+    </section>
+
+    <section id="referencias">
+      <div class="eyebrow">Referencias</div>
+      <h2>Fuentes consultadas</h2>
+      <ul>
+        <li>Shannon, C. E. (1948). "A Mathematical Theory of Communication". <em>Bell System Technical Journal</em>, 27(3), 379-423.</li>
+        <li>Chomsky, N. (1956). "Three models for the description of language". <em>IRE Transactions on Information Theory</em>, 2(3), 113-124.</li>
+        <li>Church, K. W., & Hanks, P. (1990). "Word association norms, mutual information, and lexicography". <em>Computational Linguistics</em>, 16(1), 22-29.</li>
+        <li>Jurafsky, D., & Martin, J. H. (2023). <em>Speech and Language Processing</em> (3rd ed.). Stanford University. Capítulos 1-3.</li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>

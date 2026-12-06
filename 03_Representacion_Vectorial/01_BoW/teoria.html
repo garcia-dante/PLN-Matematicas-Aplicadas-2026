@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bag of Words</title>
+  <style>
+    :root{--ink:#17212b;--muted:#52606d;--paper:#f7f5ef;--card:#fff;--line:#ccd4dc;--blue:#16697a;--green:#087f5b;--orange:#b93815;--violet:#5146a5;--gold:#f2c14e;--shadow:0 12px 30px #17212b16}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+    .skip-link{position:fixed;left:12px;top:-80px;z-index:20;background:#fff;padding:10px;border:2px solid var(--ink)}.skip-link:focus{top:12px}
+    aside{position:fixed;inset:0 auto 0 0;width:250px;padding:24px 18px;overflow:auto;background:#153744;color:#fff}aside h1{margin:.1rem 0;font-size:1.45rem}aside p{color:#d8e8eb;margin:.2rem 0 1rem}nav{display:grid;gap:3px}nav a{color:#fff;text-decoration:none;padding:7px 9px;border-radius:7px}nav a:hover,nav a:focus{background:#ffffff1f;outline:2px solid #fff}
+    main{max-width:1500px;margin-left:250px;padding:28px 34px 80px}section{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);margin:0 0 28px;padding:28px;scroll-margin-top:16px}h2{font-size:clamp(1.65rem,3vw,2.45rem);line-height:1.15;margin:.2rem 0 1rem}h3{margin:.3rem 0}.eyebrow{text-transform:uppercase;letter-spacing:.09em;color:var(--blue);font-weight:800;font-size:.78rem}.hero{padding:48px 36px;background:linear-gradient(135deg,#fff 45%,#e3f0ef)}.hero h2{font-size:clamp(2rem,5vw,4.3rem)}
+    .question,.prompt,.warning,.definition{padding:15px 17px;border-radius:10px;margin:14px 0}.question{background:#fff3cd;border-left:6px solid var(--gold);font-size:1.12rem;font-weight:650}.prompt{background:#e8f1f3;border-left:6px solid var(--blue)}.warning{background:#fce9e3;border-left:6px solid var(--orange)}.definition{background:#eeeafd;border-left:6px solid var(--violet)}
+    .procedure{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.procedure span{background:#e8f1f3;border:1px solid #b7ced4;border-radius:999px;padding:8px 12px;font-weight:700}.procedure span:not(:last-child)::after{content:"  →";color:var(--blue)}
+    button{border:2px solid var(--blue);border-radius:8px;background:var(--blue);color:#fff;padding:9px 13px;font:inherit;font-weight:750;cursor:pointer}button.secondary{background:#fff;color:var(--blue)}button:focus{outline:3px solid #f2c14e;outline-offset:2px}
+    .equation{font:700 1.18rem/1.5 Georgia,serif;text-align:center;padding:11px;background:#f5f6f8;border-radius:8px}.important{font-size:1.2rem;text-align:center;font-weight:850;border:3px solid var(--orange);padding:14px;border-radius:10px}
+    [hidden]{display:none!important}@media(max-width:1150px){aside{position:static;width:auto}nav{grid-template-columns:1fr 1fr}main{margin:0;padding:16px}section{padding:20px}}@media print{aside,.skip-link,button{display:none!important}main{margin:0;max-width:none;padding:0}section{box-shadow:none;break-inside:avoid}}
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <aside>
+    <h1>Bag of Words</h1><p>Representación vectorial de texto</p>
+    <nav aria-label="Secciones">
+      <a href="#inicio">¿Qué es BoW?</a>
+      <a href="#proceso">Proceso de construcción</a>
+      <a href="#ventajas">Ventajas</a>
+      <a href="#limitaciones">Limitaciones</a>
+      <a href="#justificacion">Justificación matemática</a>
+      <a href="#referencias">Referencias</a>
+    </nav>
+  </aside>
+  <main id="contenido">
+    <section id="inicio" class="hero">
+      <div class="eyebrow">PLN · 2026</div>
+      <h2>Bag of Words (BoW)</h2>
+      <div class="question">¿Cómo representamos texto como números para que las computadoras lo procesen?</div>
+    </section>
+
+    <section id="definicion">
+      <h2>¿Qué es Bag of Words?</h2>
+      <div class="definition">
+        <strong>Bag of Words (BoW):</strong> Es una técnica de representación de texto que convierte documentos en vectores numéricos basados en la frecuencia de las palabras. Ignora el orden y la gramática, considerando solo la presencia y frecuencia de palabras.
+      </div>
+      <div class="important">BoW es la forma más simple de representar texto para tareas de machine learning.</div>
+    </section>
+
+    <section id="proceso">
+      <div class="eyebrow">Proceso de construcción</div>
+      <h2>Cómo crear una representación BoW</h2>
+      <div class="procedure" aria-label="Pipeline BoW">
+        <span>Colectar corpus</span>
+        <span>Tokenizar documentos</span>
+        <span>Construir vocabulario</span>
+        <span>Contar frecuencias</span>
+        <span>Crear matriz documento-palabra</span>
+      </div>
+      <div class="prompt">
+        <strong>Ejemplo:</strong><br>
+        Documento 1: "El gato come pescado"<br>
+        Documento 2: "El perro come carne"<br><br>
+        Vocabulario: [el, gato, come, pescado, perro, carne]<br><br>
+        Doc 1: [1, 1, 1, 1, 0, 0]<br>
+        Doc 2: [1, 0, 1, 0, 1, 1]
+      </div>
+    </section>
+
+    <section id="binario">
+      <div class="eyebrow">Representación binaria</div>
+      <h2>Presencia vs. Frecuencia</h2>
+      <div class="definition">
+        <strong>BoW Binario:</strong> Solo indica si una palabra está presente (1) o no (0), ignorando cuántas veces aparece.
+      </div>
+      <div class="definition">
+        <strong>BoW de Frecuencia:</strong> Indica cuántas veces aparece cada palabra en el documento.
+      </div>
+      <div class="question">¿Cuándo usar cada uno?</div>
+      <p>El BoW binario es útil cuando la presencia importa más que la frecuencia. El de frecuencia es mejor cuando la repetición indica importancia.</p>
+    </section>
+
+    <section id="ventajas">
+      <div class="eyebrow">Ventajas</div>
+      <h2>¿Por qué usar BoW?</h2>
+      <ul>
+        <li><strong>Simple y fácil de implementar</strong></li>
+        <li><strong>Interpretable:</strong> Cada dimensión corresponde a una palabra específica</li>
+        <li><strong>Funciona bien para muchas tareas:</strong> Clasificación, clustering</li>
+        <li><strong>Eficiente computacionalmente</strong></li>
+        <li><strong>No requiere entrenamiento previo</strong></li>
+      </ul>
+    </section>
+
+    <section id="limitaciones">
+      <div class="eyebrow">Limitaciones</div>
+      <h2>¿Qué no captura BoW?</h2>
+      <div class="warning">
+        <strong>Desventajas importantes:</strong>
+      </div>
+      <ul>
+        <li><strong>Ignora el orden:</strong> "El gato come pescado" = "Pescado come el gato"</li>
+        <li><strong>Alta dimensionalidad:</strong> El vocabulario puede ser muy grande</li>
+        <li><strong>Escasez:</strong> La mayoría de las palabras no aparecen en cada documento</li>
+        <li><strong>No captura semántica:</strong> Palabras similares no se relacionan</li>
+        <li><strong>Sensible a ruido:</strong> Palabras raras pueden dominar</li>
+      </ul>
+    </section>
+
+    <section id="mejoras">
+      <div class="eyebrow">Mejoras sobre BoW</div>
+      <h2>Técnicas relacionadas</h2>
+      <div class="procedure" aria-label="Evolución de representaciones">
+        <span>BoW</span>
+        <span>TF-IDF</span>
+        <span>N-gramas</span>
+        <span>Word Embeddings</span>
+        <span>Transformers</span>
+      </div>
+      <p>TF-IDF mejora BoW ponderando palabras por su importancia. N-gramas capturan contexto local. Word embeddings capturan significado semántico.</p>
+    </section>
+
+    <section id="justificacion">
+      <div class="eyebrow">Justificación Matemática</div>
+      <h2>¿Por qué funciona BoW?</h2>
+      
+      <h3>Representación espacial</h3>
+      <div class="definition">
+        BoW mapea cada documento a un punto en ℝ^|V| donde |V| es el tamaño del vocabulario.
+      </div>
+      <div class="equation">doc → v ∈ ℝ^|V|</div>
+      <p>Donde vᵢ = count(palabraᵢ, doc). Esta proyección permite aplicar álgebra lineal y algoritmos de machine learning.</p>
+      
+      <h3>Similitud coseno</h3>
+      <div class="equation">sim(d₁, d₂) = (v₁ · v₂) / (||v₁|| ||v₂||)</div>
+      <p>La similitud entre documentos en espacio BoW se mide con coseno del ángulo entre sus vectores. Documentos con palabras similares tendrán vectores cercanos.</p>
+      
+      <h3>Producto escalar y correlación</h3>
+      <div class="definition">
+        El producto punto entre vectores BoW cuenta palabras en común ponderadas por frecuencia.
+      </div>
+      <div class="equation">v₁ · v₂ = Σᵢ count(i, d₁) × count(i, d₂)</div>
+      <p>Si usamos BoW binario, esto reduce a la intersección de conjuntos: |A ∩ B|.</p>
+      
+      <h3>Escasez (Sparsity)</h3>
+      <div class="equation">sparsity = (# de ceros) / (# total de elementos)</div>
+      <p>En BoW, la mayoría de documentos no contienen la mayoría de palabras, resultando en sparsity > 90%. Esto justifica usar estructuras de datos dispersas (sparse matrices) para eficiencia.</p>
+      
+      <h3>Independencia de Markov</h3>
+      <div class="warning">
+        BoW asume independencia condicional: P(doc|tema) = Πᵢ P(palabraᵢ|tema). Esta "bag assumption" ignora dependencias secuenciales pero simplifica el modelo matemáticamente.
+      </div>
+      
+      <h3>Conexión con Naive Bayes</h3>
+      <div class="equation">P(tema|doc) ∝ P(doc|tema)P(tema) = (Πᵢ P(wᵢ|tema)) P(tema)</div>
+      <p>La asunción de independencia hace el cálculo tractable: O(|V|) en lugar de O(|V|!) para el caso general.</p>
+    </section>
+
+    <section id="referencias">
+      <div class="eyebrow">Referencias</div>
+      <h2>Fuentes consultadas</h2>
+      <ul>
+        <li>Manning, C. D., Raghavan, P., & Schütze, H. (2008). <em>Introduction to Information Retrieval</em>. Cambridge University Press. Capítulo 6.</li>
+        <li>Joachims, T. (1998). "Text categorization with Support Vector Machines: Learning with many relevant features". <em>ECML</em>.</li>
+        <li>McCallum, A., & Nigam, K. (1998). "A comparison of event models for Naive Bayes text classification". <em>AAAI-98 Workshop on Learning for Text Categorization</em>.</li>
+        <li>Salton, G., Wong, A., & Yang, C. S. (1975). "A vector space model for automatic indexing". <em>Communications of the ACM</em>, 18(11), 613-620.</li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>

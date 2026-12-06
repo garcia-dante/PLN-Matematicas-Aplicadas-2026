@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Redes Neuronales en PLN</title>
+  <style>
+    :root{--ink:#17212b;--muted:#52606d;--paper:#f7f5ef;--card:#fff;--line:#ccd4dc;--blue:#16697a;--green:#087f5b;--orange:#b93815;--violet:#5146a5;--gold:#f2c14e;--shadow:0 12px 30px #17212b16}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+    .skip-link{position:fixed;left:12px;top:-80px;z-index:20;background:#fff;padding:10px;border:2px solid var(--ink)}.skip-link:focus{top:12px}
+    aside{position:fixed;inset:0 auto 0 0;width:250px;padding:24px 18px;overflow:auto;background:#153744;color:#fff}aside h1{margin:.1rem 0;font-size:1.45rem}aside p{color:#d8e8eb;margin:.2rem 0 1rem}nav{display:grid;gap:3px}nav a{color:#fff;text-decoration:none;padding:7px 9px;border-radius:7px}nav a:hover,nav a:focus{background:#ffffff1f;outline:2px solid #fff}
+    main{max-width:1500px;margin-left:250px;padding:28px 34px 80px}section{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);margin:0 0 28px;padding:28px;scroll-margin-top:16px}h2{font-size:clamp(1.65rem,3vw,2.45rem);line-height:1.15;margin:.2rem 0 1rem}h3{margin:.3rem 0}.eyebrow{text-transform:uppercase;letter-spacing:.09em;color:var(--blue);font-weight:800;font-size:.78rem}.hero{padding:48px 36px;background:linear-gradient(135deg,#fff 45%,#e3f0ef)}.hero h2{font-size:clamp(2rem,5vw,4.3rem)}
+    .question,.prompt,.warning,.definition{padding:15px 17px;border-radius:10px;margin:14px 0}.question{background:#fff3cd;border-left:6px solid var(--gold);font-size:1.12rem;font-weight:650}.prompt{background:#e8f1f3;border-left:6px solid var(--blue)}.warning{background:#fce9e3;border-left:6px solid var(--orange)}.definition{background:#eeeafd;border-left:6px solid var(--violet)}
+    .procedure{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.procedure span{background:#e8f1f3;border:1px solid #b7ced4;border-radius:999px;padding:8px 12px;font-weight:700}.procedure span:not(:last-child)::after{content:"  →";color:var(--blue)}
+    button{border:2px solid var(--blue);border-radius:8px;background:var(--blue);color:#fff;padding:9px 13px;font:inherit;font-weight:750;cursor:pointer}button.secondary{background:#fff;color:var(--blue)}button:focus{outline:3px solid #f2c14e;outline-offset:2px}
+    .equation{font:700 1.18rem/1.5 Georgia,serif;text-align:center;padding:11px;background:#f5f6f8;border-radius:8px}.important{font-size:1.2rem;text-align:center;font-weight:850;border:3px solid var(--orange);padding:14px;border-radius:10px}
+    [hidden]{display:none!important}@media(max-width:1150px){aside{position:static;width:auto}nav{grid-template-columns:1fr 1fr}main{margin:0;padding:16px}section{padding:20px}}@media print{aside,.skip-link,button{display:none!important}main{margin:0;max-width:none;padding:0}section{box-shadow:none;break-inside:avoid}}
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <aside>
+    <h1>Redes Neuronales</h1><p>Deep Learning para PLN</p>
+    <nav aria-label="Secciones">
+      <a href="#inicio">¿Qué son?</a>
+      <a href="#perceptron">El Perceptrón</a>
+      <a href="#mlp">Redes Multicapa</a>
+      <a href="#activacion">Funciones de activación</a>
+      <a href="#keras">Keras y TensorFlow</a>
+      <a href="#justificacion">Justificación matemática</a>
+      <a href="#referencias">Referencias</a>
+    </nav>
+  </aside>
+  <main id="contenido">
+    <section id="inicio" class="hero">
+      <div class="eyebrow">PLN · 2026</div>
+      <h2>Redes Neuronales en PLN</h2>
+      <div class="question">¿Cómo las redes neuronales procesan y aprenden de texto?</div>
+    </section>
+
+    <section id="definicion">
+      <h2>¿Qué son las redes neuronales?</h2>
+      <div class="definition">
+        <strong>Red Neuronal Artificial:</strong> Es un modelo computacional inspirado en el cerebro humano, compuesto por unidades de procesamiento (neuronas) conectadas que aprenden patrones a partir de datos.
+      </div>
+      <div class="important">Las redes neuronales pueden aprender representaciones complejas de texto automáticamente.</div>
+    </section>
+
+    <section id="perceptron">
+      <div class="eyebrow">El Perceptrón</div>
+      <h2>La neurona artificial básica</h2>
+      <div class="definition">
+        <strong>Perceptrón:</strong> Es la unidad básica de una red neuronal. Recibe entradas, las pondera con pesos, suma y aplica una función de activación para producir una salida.
+      </div>
+      <div class="equation">salida = activación(Σ(wᵢ × xᵢ) + bias)</div>
+      <div class="prompt">
+        <strong>Componentes:</strong><br>
+        • Entradas (xᵢ): datos de entrada<br>
+        • Pesos (wᵢ): importancia de cada entrada<br>
+        • Bias: término de ajuste<br>
+        • Activación: función no lineal
+      </div>
+    </section>
+
+    <section id="aprendizaje">
+      <div class="eyebrow">Aprendizaje del perceptrón</div>
+      <h2>Cómo aprende una neurona</h2>
+      <div class="procedure" aria-label="Proceso de aprendizaje">
+        <span>Inicializar pesos</span>
+        <span>Calcular predicción</span>
+        <span>Comparar con salida real</span>
+        <span>Calcular error</span>
+        <span>Actualizar pesos</span>
+        <span>Repetir</span>
+      </div>
+      <div class="definition">
+        <strong>Regla de aprendizaje:</strong> Los pesos se ajustan proporcionalmente al error y la entrada: wₙuevo = wᵥiejo + α × (esperado - predicho) × xᵢ
+      </div>
+    </section>
+
+    <section id="mlp">
+      <div class="eyebrow">Redes Multicapa (MLP)</div>
+      <h2>De una neurona a muchas</h2>
+      <div class="definition">
+        <strong>Multi-Layer Perceptron (MLP):</strong> Red neuronal con múltiples capas: capa de entrada, capas ocultas y capa de salida. Cada capa está conectada completamente con la siguiente.
+      </div>
+      <div class="procedure" aria-label="Arquitectura MLP">
+        <span>Capa de entrada</span>
+        <span>Capas ocultas</span>
+        <span>Capa de salida</span>
+      </div>
+      <div class="important">
+        Las capas ocultas permiten aprender representaciones cada vez más abstractas y complejas.
+      </div>
+    </section>
+
+    <section id="activacion">
+      <div class="eyebrow">Funciones de activación</div>
+      <h2>Introduciendo no linealidad</h2>
+      <table>
+        <caption>Funciones comunes</caption>
+        <thead>
+          <tr><th>Función</th><th>Rango</th><th>Uso típico</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Sigmoid</td><td>(0, 1)</td><td>Clasificación binaria, salida</td></tr>
+          <tr><td>Tanh</td><td>(-1, 1)</td><td>Capas ocultas</td></tr>
+          <tr><td>ReLU</td><td>(0, ∞)</td><td>Capas ocultas profunda</td></tr>
+          <tr><td>Softmax</td><td>(0, 1), suma=1</td><td>Clasificación multiclase</td></tr>
+        </tbody>
+      </table>
+      <div class="warning">
+        Sin funciones de activación no lineales, una red multicapa sería equivalente a una regresión lineal simple.
+      </div>
+    </section>
+
+    <section id="keras">
+      <div class="eyebrow">Keras y TensorFlow</div>
+      <h2>Implementación práctica</h2>
+      <div class="definition">
+        <strong>Keras:</strong> API de alto nivel para construir y entrenar redes neuronales. TensorFlow es el backend que ejecuta los cálculos.
+      </div>
+      <div class="prompt">
+        <strong>Estructura típica en Keras:</strong><br>
+        model = Sequential()<br>
+        model.add(Dense(neuronas, input_dim=entradas))<br>
+        model.add(Activation('tanh'))<br>
+        model.add(Dense(salidas))<br>
+        model.add(Activation('sigmoid'))<br>
+        model.compile(loss='binary_crossentropy', optimizer='sgd')
+      </div>
+    </section>
+
+    <section id="entrenamiento">
+      <div class="eyebrow">Entrenamiento</div>
+      <h2>El proceso de aprendizaje</h2>
+      <div class="procedure" aria-label="Pipeline de entrenamiento">
+        <span>Preparar datos</span>
+        <span>Definir arquitectura</span>
+        <span>Compilar modelo</span>
+        <span>Entrenar (fit)</span>
+        <span>Evaluar</span>
+      </div>
+      <div class="definition">
+        <strong>Backpropagation:</strong> Algoritmo que calcula gradientes del error con respecto a cada peso y propaga el error hacia atrás para actualizar todos los pesos.
+      </div>
+    </section>
+
+    <section id="justificacion">
+      <div class="eyebrow">Justificación Matemática</div>
+      <h2>¿Por qué funcionan las redes neuronales?</h2>
+      
+      <h3>Función de activación del perceptrón</h3>
+      <div class="equation">y = σ(Σᵢ wᵢxᵢ + b)</div>
+      <p>Donde σ es la función de activación (step function en el perceptrón original). La función step no es diferenciable, lo que limita el aprendizaje. Las redes modernas usan funciones diferenciables.</p>
+      
+      <h3>Backpropagation y regla de la cadena</h3>
+      <div class="definition">
+        Backpropagation aplica la regla de la cadena del cálculo multivariable para calcular gradientes eficientemente.
+      </div>
+      <div class="equation">∂L/∂w = (∂L/∂y) · (∂y/∂z) · (∂z/∂w)</div>
+      <p>Donde L es la pérdida, y es la salida, z es la pre-activación. Esto permite calcular el gradiente de cada peso sin repetir cálculos.</p>
+      
+      <h3>Descenso de gradiente</h3>
+      <div class="equation">wᵗ⁺¹ = wᵗ - η ∂L/∂w</div>
+      <p>Los pesos se actualizan en dirección opuesta al gradiente de la pérdida. η (eta) es la tasa de aprendizaje que controla el tamaño del paso.</p>
+      
+      <h3>Funciones de activación modernas</h3>
+      <div class="prompt">
+        <strong>ReLU (Rectified Linear Unit):</strong><br>
+        σ(x) = max(0, x)<br>
+        Derivada: σ'(x) = 1 si x > 0, 0 si x ≤ 0<br><br>
+        <strong>Derivada de sigmoide:</strong><br>
+        σ'(x) = σ(x)(1 - σ(x))
+      </div>
+      <p>ReLU resuelve el problema de gradientes desvanecientes al tener derivada constante para x > 0.</p>
+      
+      <h3>Universal Approximation Theorem</h3>
+      <div class="definition">
+        <strong>Teorema de Cybenko (1989):</strong> Una red neuronal con una sola capa oculta y suficientes neuronas con funciones de activación no lineales puede aproximar cualquier función continua en un subconjunto compacto de ℝⁿ.
+      </div>
+      <p>Este teorema garantiza que las redes neuronales son aproximadores universales, justificando su poder expresivo.</p>
+      
+      <h3>Función de pérdida</h3>
+      <div class="equation">L = -Σ [y log(ŷ) + (1-y) log(1-ŷ)]</div>
+      <p>Para clasificación binaria, se usa entropía cruzada binaria. Esta función es convexa en las predicciones y tiene gradientes bien comportados.</p>
+      
+      <h3>Gradient vanishing/exploding</h3>
+      <p>En redes profundas, el producto de muchas derivadas puede hacer que los gradientes se vuelvan muy pequeños (vanishing) o muy grandes (exploding). ReLU y técnicas como batch normalization mitigan este problema.</p>
+    </section>
+
+    <section id="referencias">
+      <div class="eyebrow">Referencias</div>
+      <h2>Fuentes consultadas</h2>
+      <ul>
+        <li>Rumelhart, D. E., Hinton, G. E., & Williams, R. J. (1986). "Learning representations by back-propagating errors". <em>Nature</em>, 323(6088), 533-536.</li>
+        <li>Cybenko, G. (1989). "Approximation by superpositions of a sigmoidal function". <em>Mathematics of Control, Signals and Systems</em>, 2(4), 303-314.</li>
+        <li>Goodfellow, I., Bengio, Y., & Courville, A. (2016). <em>Deep Learning</em>. MIT Press. Capítulos 4-6.</li>
+        <li>He, K., Zhang, X., Ren, S., & Sun, J. (2015). "Delving Deep into Rectifiers: Surpassing Human-Level Performance on ImageNet Classification". <em>ICCV</em>.</li>
+        <li>Nielsen, M. A. (2015). <em>Neural Networks and Deep Learning</em>. Determination Press.</li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>

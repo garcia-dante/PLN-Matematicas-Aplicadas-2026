@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Preprocesamiento de Texto</title>
+  <style>
+    :root{--ink:#17212b;--muted:#52606d;--paper:#f7f5ef;--card:#fff;--line:#ccd4dc;--blue:#16697a;--green:#087f5b;--orange:#b93815;--violet:#5146a5;--gold:#f2c14e;--shadow:0 12px 30px #17212b16}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+    .skip-link{position:fixed;left:12px;top:-80px;z-index:20;background:#fff;padding:10px;border:2px solid var(--ink)}.skip-link:focus{top:12px}
+    aside{position:fixed;inset:0 auto 0 0;width:250px;padding:24px 18px;overflow:auto;background:#153744;color:#fff}aside h1{margin:.1rem 0;font-size:1.45rem}aside p{color:#d8e8eb;margin:.2rem 0 1rem}nav{display:grid;gap:3px}nav a{color:#fff;text-decoration:none;padding:7px 9px;border-radius:7px}nav a:hover,nav a:focus{background:#ffffff1f;outline:2px solid #fff}
+    main{max-width:1500px;margin-left:250px;padding:28px 34px 80px}section{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);margin:0 0 28px;padding:28px;scroll-margin-top:16px}h2{font-size:clamp(1.65rem,3vw,2.45rem);line-height:1.15;margin:.2rem 0 1rem}h3{margin:.3rem 0}.eyebrow{text-transform:uppercase;letter-spacing:.09em;color:var(--blue);font-weight:800;font-size:.78rem}.hero{padding:48px 36px;background:linear-gradient(135deg,#fff 45%,#e3f0ef)}.hero h2{font-size:clamp(2rem,5vw,4.3rem)}
+    .question,.prompt,.warning,.definition{padding:15px 17px;border-radius:10px;margin:14px 0}.question{background:#fff3cd;border-left:6px solid var(--gold);font-size:1.12rem;font-weight:650}.prompt{background:#e8f1f3;border-left:6px solid var(--blue)}.warning{background:#fce9e3;border-left:6px solid var(--orange)}.definition{background:#eeeafd;border-left:6px solid var(--violet)}
+    .procedure{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.procedure span{background:#e8f1f3;border:1px solid #b7ced4;border-radius:999px;padding:8px 12px;font-weight:700}.procedure span:not(:last-child)::after{content:"  →";color:var(--blue)}
+    button{border:2px solid var(--blue);border-radius:8px;background:var(--blue);color:#fff;padding:9px 13px;font:inherit;font-weight:750;cursor:pointer}button.secondary{background:#fff;color:var(--blue)}button:focus{outline:3px solid #f2c14e;outline-offset:2px}
+    .equation{font:700 1.18rem/1.5 Georgia,serif;text-align:center;padding:11px;background:#f5f6f8;border-radius:8px}.important{font-size:1.2rem;text-align:center;font-weight:850;border:3px solid var(--orange);padding:14px;border-radius:10px}
+    [hidden]{display:none!important}@media(max-width:1150px){aside{position:static;width:auto}nav{grid-template-columns:1fr 1fr}main{margin:0;padding:16px}section{padding:20px}}@media print{aside,.skip-link,button{display:none!important}main{margin:0;max-width:none;padding:0}section{box-shadow:none;break-inside:avoid}}
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <aside>
+    <h1>Preprocesamiento</h1><p>Limpieza y preparación de texto</p>
+    <nav aria-label="Secciones">
+      <a href="#inicio">¿Por qué preprocesar?</a>
+      <a href="#tokenizacion">Tokenización</a>
+      <a href="#normalizacion">Normalización</a>
+      <a href="#stopwords">Stopwords</a>
+      <a href="#lematizacion">Lematización</a>
+      <a href="#justificacion">Justificación matemática</a>
+      <a href="#referencias">Referencias</a>
+    </nav>
+  </aside>
+  <main id="contenido">
+    <section id="inicio" class="hero">
+      <div class="eyebrow">PLN · 2026</div>
+      <h2>Preprocesamiento de Texto</h2>
+      <div class="question">¿Por qué necesitamos limpiar y preparar el texto antes de procesarlo?</div>
+    </section>
+
+    <section id="porque">
+      <h2>¿Por qué preprocesar?</h2>
+      <div class="definition">
+        <strong>Preprocesamiento:</strong> Es el proceso de transformar texto crudo en un formato más limpio y consistente para análisis posterior. El texto real contiene ruido, variaciones y ambigüedades que pueden afectar el rendimiento de los modelos.
+      </div>
+      <div class="important">El preprocesamiento puede mejorar significativamente la calidad de los resultados de PLN.</div>
+    </section>
+
+    <section id="tokenizacion">
+      <div class="eyebrow">Tokenización</div>
+      <h2>Dividir el texto en unidades</h2>
+      <div class="question">¿Cómo convertimos una oración en unidades significativas?</div>
+      <div class="definition">
+        <strong>Tokenización:</strong> Proceso de dividir el texto en unidades más pequeñas llamadas "tokens", que pueden ser palabras, sub-palabras o caracteres.
+      </div>
+      <div class="prompt">
+        <strong>Ejemplo:</strong><br>
+        Original: "Hola mundo"<br>
+        Tokens: ["Hola", "mundo"]
+      </div>
+      <div class="warning">
+        <strong>Desafío:</strong> La tokenización no es trivial. Los espacios, puntuación, contracciones y caracteres especiales requieren reglas específicas.
+      </div>
+    </section>
+
+    <section id="normalizacion">
+      <div class="eyebrow">Normalización</div>
+      <h2>Estandarizar el texto</h2>
+      <div class="procedure" aria-label="Pasos de normalización">
+        <span>Conversión a minúsculas</span>
+        <span>Eliminación de puntuación</span>
+        <span>Eliminación de números</span>
+        <span>Eliminación de espacios extra</span>
+        <span>Manejo de caracteres especiales</span>
+      </div>
+      <div class="prompt">
+        <strong>Ejemplo:</strong><br>
+        Original: "¡Hola Mundo! 123"<br>
+        Normalizado: "hola mundo"
+      </div>
+    </section>
+
+    <section id="stopwords">
+      <div class="eyebrow">Stopwords</div>
+      <h2>Palabras de poco valor informativo</h2>
+      <div class="definition">
+        <strong>Stopwords:</strong> Son palabras muy comunes que aparecen frecuentemente en el lenguaje pero aportan poco significado distintivo. Ejemplos en español: "el", "la", "de", "que", "y", "en", etc.
+      </div>
+      <div class="question">¿Por qué eliminarlas?</div>
+      <p>Al eliminar stopwords, reducimos el tamaño del vocabulario y nos enfocamos en las palabras que realmente aportan significado al contenido.</p>
+      <div class="warning">
+        <strong>Cuidado:</strong> En algunas tareas (como análisis de sentimiento o traducción), las stopwords pueden ser importantes y no deberían eliminarse.
+      </div>
+    </section>
+
+    <section id="lematizacion">
+      <div class="eyebrow">Lematización</div>
+      <h2>Reducir palabras a su forma base</h2>
+      <div class="definition">
+        <strong>Lematización:</strong> Proceso de reducir una palabra a su forma base o lema (la forma de diccionario).
+      </div>
+      <div class="prompt">
+        <strong>Ejemplos:</strong><br>
+        "corriendo" → "correr"<br>
+        "gatos" → "gato"<br>
+        "mejor" → "bueno"
+      </div>
+      <div class="important">
+        La lematización requiere conocimiento del diccionario y análisis morfológico, a diferencia del stemming que usa reglas heurísticas.
+      </div>
+    </section>
+
+    <section id="pipeline">
+      <div class="eyebrow">Pipeline completo</div>
+      <h2>Secuencia típica de preprocesamiento</h2>
+      <div class="procedure" aria-label="Pipeline de preprocesamiento">
+        <span>Texto crudo</span>
+        <span>Tokenización</span>
+        <span>Normalización</span>
+        <span>Eliminación de stopwords</span>
+        <span>Lematización/Stemming</span>
+        <span>Texto limpio</span>
+      </div>
+      <p>El orden y la selección de pasos depende de la tarea específica y del lenguaje.</p>
+    </section>
+
+    <section id="justificacion">
+      <div class="eyebrow">Justificación Matemática</div>
+      <h2>¿Por qué es necesario el preprocesamiento?</h2>
+      
+      <h3>Reducción de complejidad</h3>
+      <div class="equation">|V|_procesado < |V|_original</div>
+      <p>Donde |V| es el tamaño del vocabulario. El preprocesamiento reduce drásticamente el vocabulario, de |V|_original (términos únicos crudos) a |V|_procesado (términos normalizados), mejorando la eficiencia computacional.</p>
+      
+      <h3>Distribución de Zipf</h3>
+      <div class="definition">
+        <strong>Ley de Zipf:</strong> La frecuencia de una palabra es inversamente proporcional a su rank en la tabla de frecuencias.
+      </div>
+      <div class="equation">f(r) ≈ C / rˢ</div>
+      <p>Donde r es el rank, f(r) es la frecuencia, C es una constante y s ≈ 1. Esto explica por qué unas pocas palabras (stopwords) dominan el corpus.</p>
+      
+      <h3>Entropía y codificación</h3>
+      <div class="equation">H(X) = -Σ P(x) log₂ P(x)</div>
+      <p>La entropía mide la incertidumbre de una distribución. El preprocesamiento reduce la entropía del vocabulario al eliminar variaciones superficiales, haciendo el modelo más eficiente.</p>
+      
+      <h3>Distanca de edición</h3>
+      <div class="definition">
+        La lematización reduce la distancia de edición entre variantes de la misma palabra.
+      </div>
+      <div class="equation">d_edit("corriendo", "correr") > d_edit("correr", "correr")</div>
+      <p>Al mapear variantes a un lema común, se agrupan palabras que semánticamente deberían estar cerca en el espacio vectorial.</p>
+    </section>
+
+    <section id="referencias">
+      <div class="eyebrow">Referencias</div>
+      <h2>Fuentes consultadas</h2>
+      <ul>
+        <li>Manning, C. D., & Schütze, H. (1999). <em>Foundations of Statistical Natural Language Processing</em>. MIT Press. Capítulo 2.</li>
+        <li>Zipf, G. K. (1949). <em>Human Behavior and the Principle of Least Effort</em>. Addison-Wesley.</li>
+        <li>Porter, M. F. (1980). "An algorithm for suffix stripping". <em>Program</em>, 14(3), 130-137.</li>
+        <li>Bird, S., Klein, E., & Loper, E. (2009). <em>Natural Language Processing with Python</em>. O'Reilly Media.</li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>

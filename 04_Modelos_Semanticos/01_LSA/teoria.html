@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LSA - Latent Semantic Analysis</title>
+  <style>
+    :root{--ink:#17212b;--muted:#52606d;--paper:#f7f5ef;--card:#fff;--line:#ccd4dc;--blue:#16697a;--green:#087f5b;--orange:#b93815;--violet:#5146a5;--gold:#f2c14e;--shadow:0 12px 30px #17212b16}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+    .skip-link{position:fixed;left:12px;top:-80px;z-index:20;background:#fff;padding:10px;border:2px solid var(--ink)}.skip-link:focus{top:12px}
+    aside{position:fixed;inset:0 auto 0 0;width:250px;padding:24px 18px;overflow:auto;background:#153744;color:#fff}aside h1{margin:.1rem 0;font-size:1.45rem}aside p{color:#d8e8eb;margin:.2rem 0 1rem}nav{display:grid;gap:3px}nav a{color:#fff;text-decoration:none;padding:7px 9px;border-radius:7px}nav a:hover,nav a:focus{background:#ffffff1f;outline:2px solid #fff}
+    main{max-width:1500px;margin-left:250px;padding:28px 34px 80px}section{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);margin:0 0 28px;padding:28px;scroll-margin-top:16px}h2{font-size:clamp(1.65rem,3vw,2.45rem);line-height:1.15;margin:.2rem 0 1rem}h3{margin:.3rem 0}.eyebrow{text-transform:uppercase;letter-spacing:.09em;color:var(--blue);font-weight:800;font-size:.78rem}.hero{padding:48px 36px;background:linear-gradient(135deg,#fff 45%,#e3f0ef)}.hero h2{font-size:clamp(2rem,5vw,4.3rem)}
+    .question,.prompt,.warning,.definition{padding:15px 17px;border-radius:10px;margin:14px 0}.question{background:#fff3cd;border-left:6px solid var(--gold);font-size:1.12rem;font-weight:650}.prompt{background:#e8f1f3;border-left:6px solid var(--blue)}.warning{background:#fce9e3;border-left:6px solid var(--orange)}.definition{background:#eeeafd;border-left:6px solid var(--violet)}
+    .procedure{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.procedure span{background:#e8f1f3;border:1px solid #b7ced4;border-radius:999px;padding:8px 12px;font-weight:700}.procedure span:not(:last-child)::after{content:"  →";color:var(--blue)}
+    button{border:2px solid var(--blue);border-radius:8px;background:var(--blue);color:#fff;padding:9px 13px;font:inherit;font-weight:750;cursor:pointer}button.secondary{background:#fff;color:var(--blue)}button:focus{outline:3px solid #f2c14e;outline-offset:2px}
+    .equation{font:700 1.18rem/1.5 Georgia,serif;text-align:center;padding:11px;background:#f5f6f8;border-radius:8px}.important{font-size:1.2rem;text-align:center;font-weight:850;border:3px solid var(--orange);padding:14px;border-radius:10px}
+    [hidden]{display:none!important}@media(max-width:1150px){aside{position:static;width:auto}nav{grid-template-columns:1fr 1fr}main{margin:0;padding:16px}section{padding:20px}}@media print{aside,.skip-link,button{display:none!important}main{margin:0;max-width:none;padding:0}section{box-shadow:none;break-inside:avoid}}
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <aside>
+    <h1>LSA</h1><p>Latent Semantic Analysis</p>
+    <nav aria-label="Secciones">
+      <a href="#inicio">¿Qué es LSA?</a>
+      <a href="#svd">Descomposición SVD</a>
+      <a href="#temas">Extracción de temas</a>
+      <a href="#aplicaciones">Aplicaciones</a>
+      <a href="#justificacion">Justificación matemática</a>
+      <a href="#referencias">Referencias</a>
+    </nav>
+  </aside>
+  <main id="contenido">
+    <section id="inicio" class="hero">
+      <div class="eyebrow">PLN · 2026</div>
+      <h2>Latent Semantic Analysis (LSA)</h2>
+      <div class="question">¿Cómo podemos descubrir temas ocultos en una colección de documentos?</div>
+    </section>
+
+    <section id="definicion">
+      <h2>¿Qué es LSA?</h2>
+      <div class="definition">
+        <strong>Latent Semantic Analysis (LSA):</strong> Es una técnica que utiliza álgebra lineal para descubrir patrones y relaciones ocultas entre documentos y términos. Aplica Descomposición de Valores Singulares (SVD) a una matriz término-documento para reducir dimensionalidad y extraer temas latentes.
+      </div>
+      <div class="important">LSA captura significado semántico más allá de coincidencias exactas de palabras.</div>
+    </section>
+
+    <section id="matriz">
+      <div class="eyebrow">Matriz término-documento</div>
+      <h2>La base de LSA</h2>
+      <div class="definition">
+        LSA comienza con una matriz M donde las filas son términos y las columnas son documentos. Cada celda contiene un peso (TF-IDF, frecuencia, etc.).
+      </div>
+      <div class="equation">M (términos × documentos)</div>
+      <div class="prompt">
+        Ejemplo: 1000 palabras × 500 documentos = matriz 1000×500
+      </div>
+    </section>
+
+    <section id="svd">
+      <div class="eyebrow">Descomposición SVD</div>
+      <h2>Singular Value Decomposition</h2>
+      <div class="definition">
+        <strong>SVD:</strong> Descompone la matriz M en tres matrices: U, Σ y Vᵀ.
+      </div>
+      <div class="equation">M = U × Σ × Vᵀ</div>
+      <ul>
+        <li><strong>U:</strong> Matriz de términos a conceptos (temas)</li>
+        <li><strong>Σ:</strong> Matriz diagonal de valores singulares (importancia de cada tema)</li>
+        <li><strong>Vᵀ:</strong> Matriz de documentos a conceptos (temas)</li>
+      </ul>
+      <div class="warning">
+        Los valores singulares en Σ indican cuánta información contiene cada tema. Los primeros k valores capturan la mayor parte de la varianza.
+      </div>
+    </section>
+
+    <section id="reduccion">
+      <div class="eyebrow">Reducción de dimensionalidad</div>
+      <h2>Truncar a k dimensiones</h2>
+      <div class="definition">
+        Al truncar SVD a k dimensiones, mantenemos solo los k temas más importantes. Esto reduce ruido y dimensionalidad mientras preserva la estructura semántica principal.
+      </div>
+      <div class="equation">M ≈ Uₖ × Σₖ × Vₖᵀ</div>
+      <div class="question">¿Cómo elegir k?</div>
+      <p>Se puede elegir por varianza explicada (ej: 90%) o por criterio de codo en el gráfico de valores singulares.</p>
+    </section>
+
+    <section id="temas">
+      <div class="eyebrow">Interpretación de temas</div>
+      <h2>¿Qué representan los temas?</h2>
+      <div class="definition">
+        Cada dimensión k representa un "tema latente" o concepto. Las filas de Uₖ muestran qué palabras contribuyen a cada tema. Las filas de Vₖ muestran qué documentos contienen cada tema.
+      </div>
+      <div class="prompt">
+        <strong>Ejemplo:</strong><br>
+        Tema 1: [pizza: 0.5, hamburguesa: 0.4, queso: 0.3] → "Comida"<br>
+        Tema 2: [gol: 0.6, balón: 0.5, estadio: 0.4] → "Deportes"
+      </div>
+    </section>
+
+    <section id="ventajas">
+      <div class="eyebrow">Ventajas</div>
+      <h2>¿Por qué usar LSA?</h2>
+      <ul>
+        <li><strong>Captura sinónimos:</strong> Palabras similares se agrupan en los mismos temas</li>
+        <li><strong>Reduce dimensionalidad:</strong> De miles de palabras a cientos de temas</li>
+        <li><strong>Elimina ruido:</strong> Filtra variaciones irrelevantes</li>
+        <li><strong>Determinista:</strong> Siempre produce el mismo resultado</li>
+        <li><strong>Rápido:</strong> Computacionalmente eficiente</li>
+      </ul>
+    </section>
+
+    <section id="limitaciones">
+      <div class="eyebrow">Limitaciones</div>
+      <h2>Desventajas de LSA</h2>
+      <div class="warning">
+        <strong>Limitaciones importantes:</strong>
+      </div>
+      <ul>
+        <li><strong>Interpretación difícil:</strong> Los temas no siempre son claros</li>
+        <li><strong>Lineal:</strong> No captura relaciones no lineales</li>
+        <li><strong>Sensible a stopwords:</strong> Requiere buen preprocesamiento</li>
+        <li><strong>No considera orden:</strong> Ignora estructura sintáctica</li>
+        <li><strong>Interpretabilidad negativa:</strong> Algunos pesos pueden ser negativos</li>
+      </ul>
+    </section>
+
+    <section id="justificacion">
+      <div class="eyebrow">Justificación Matemática</div>
+      <h2>¿Por qué funciona SVD?</h2>
+      
+      <h3>Teorema de descomposición de valores singulares</h3>
+      <div class="definition">
+        <strong>Teorema SVD:</strong> Para cualquier matriz real M de dimensiones m×n, existen matrices ortogonales U (m×m) y V (n×n) y una matriz diagonal Σ (m×n) tal que M = UΣVᵀ. Los valores singulares σ₁ ≥ σ₂ ≥ ... ≥ σᵣ > 0 donde r = rank(M).
+      </div>
+      
+      <h3>Propiedades de ortogonalidad</h3>
+      <div class="equation">UᵀU = I, VᵀV = I</div>
+      <p>Las columnas de U y V son ortonormales, lo que significa que los vectores base son mutuamente perpendiculares y tienen longitud unitaria. Esto garantiza que los "temas" extraídos sean independientes entre sí.</p>
+      
+      <h3>Mejor aproximación de baja dimensión (Teorema de Eckart-Young)</h3>
+      <div class="definition">
+        Si Mₖ es la aproximación de rango k de M usando los k valores singulares más grandes, entonces Mₗ minimiza ||M - X||_F entre todas las matrices X de rango ≤ k.
+      </div>
+      <div class="equation">||M - Mₖ||_F² = σₖ₊₁² + σₖ₊₂² + ... + σᵣ²</div>
+      <p>Donde ||·||_F es la norma de Frobenius. Este teorema garantiza que SVD con k dimensiones es la mejor aproximación posible en términos de error cuadrático.</p>
+      
+      <h3>Varianza explicada</h3>
+      <div class="equation">Varianza explicada por tema i = σᵢ² / Σⱼ σⱼ²</div>
+      <p>La energía total de la matriz es Σⱼ σⱼ². Mantener los primeros k valores singulares retiene una proporción σ₁² + ... + σₖ² / Σⱼ σⱼ² de la varianza total.</p>
+      
+      <h3>Conexión con Análisis de Componentes Principales (PCA)</h3>
+      <p>LSA es esencialmente PCA aplicado a la matriz término-documento centrada. Los vectores singulares izquierdos (U) corresponden a los componentes principales del espacio de términos, y los vectores singulares derechos (V) a los componentes del espacio de documentos.</p>
+      
+      <h3>Relación de coseno y similitud semántica</h3>
+      <div class="equation">sim(d₁, d₂) = (UₖΣₖVₖᵀ d₁) · (UₖΣₖVₖᵀ d₂) / (||UₖΣₖVₖᵀ d₁|| ||UₖΣₖVₖᵀ d₂||)</div>
+      <p>Después de truncar a k dimensiones, la similitud entre documentos se calcula en el espacio reducido. Documentos que no comparten palabras exactas pueden tener similitud alta si sus proyecciones en el espacio de temas son cercanas.</p>
+      
+      <h3>Complejidad computacional</h3>
+      <p>Para una matriz m×n, SVD tiene complejidad O(min(m²n, mn²)). Truncated SVD con algoritmos como Lanczos o randomized SVD reduce esto a O(mnk) donde k ≪ min(m,n), haciéndolo escalable a corpus grandes.</p>
+    </section>
+
+    <section id="referencias">
+      <div class="eyebrow">Referencias</div>
+      <h2>Fuentes consultadas</h2>
+      <ul>
+        <li>Deerwester, S., Dumais, S. T., Furnas, G. W., Landauer, T. K., & Harshman, R. (1990). "Indexing by latent semantic analysis". <em>Journal of the American Society for Information Science</em>, 41(6), 391-407.</li>
+        <li>Golub, G. H., & Van Loan, C. F. (2013). <em>Matrix Computations</em> (4th ed.). Johns Hopkins University Press. Capítulo 2.</li>
+        <li>Eckart, C., & Young, G. (1936). "The approximation of one matrix by another of lower rank". <em>Psychometrika</em>, 1(3), 211-218.</li>
+        <li>Landauer, T. K., Foltz, P. W., & Laham, D. (1998). "An introduction to latent semantic analysis". <em>Discourse Processes</em>, 25(2-3), 259-284.</li>
+        <li>Manning, C. D., Raghavan, P., & Schütze, H. (2008). <em>Introduction to Information Retrieval</em>. Cambridge University Press. Capítulo 18.</li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>

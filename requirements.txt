@@ -1,0 +1,32 @@
+# Dependencias para el curso de Procesamiento de Lenguaje Natural
+
+# Procesamiento de datos
+numpy>=1.21.0
+pandas>=1.3.0
+
+# Visualización
+matplotlib>=3.4.0
+seaborn>=0.11.0
+
+# Machine Learning
+scikit-learn>=1.0.0
+
+# Procesamiento de Lenguaje Natural
+nltk>=3.6.0
+spacy>=3.4.0
+
+# Word Embeddings
+gensim>=4.2.0; python_version < "3.13"
+
+# Deep Learning
+tensorflow>=2.8.0; python_version < "3.13"
+keras>=2.8.0; python_version < "3.13"
+
+# Jupyter
+jupyter>=1.0.0
+ipykernel>=6.0.0
+nbclient>=0.8.0
+nbconvert>=7.0.0
+
+# Utilidades
+PyPDF2>=3.0.0

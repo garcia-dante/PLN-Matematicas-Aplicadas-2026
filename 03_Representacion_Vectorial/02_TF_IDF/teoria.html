@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TF-IDF</title>
+  <style>
+    :root{--ink:#17212b;--muted:#52606d;--paper:#f7f5ef;--card:#fff;--line:#ccd4dc;--blue:#16697a;--green:#087f5b;--orange:#b93815;--violet:#5146a5;--gold:#f2c14e;--shadow:0 12px 30px #17212b16}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+    .skip-link{position:fixed;left:12px;top:-80px;z-index:20;background:#fff;padding:10px;border:2px solid var(--ink)}.skip-link:focus{top:12px}
+    aside{position:fixed;inset:0 auto 0 0;width:250px;padding:24px 18px;overflow:auto;background:#153744;color:#fff}aside h1{margin:.1rem 0;font-size:1.45rem}aside p{color:#d8e8eb;margin:.2rem 0 1rem}nav{display:grid;gap:3px}nav a{color:#fff;text-decoration:none;padding:7px 9px;border-radius:7px}nav a:hover,nav a:focus{background:#ffffff1f;outline:2px solid #fff}
+    main{max-width:1500px;margin-left:250px;padding:28px 34px 80px}section{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);margin:0 0 28px;padding:28px;scroll-margin-top:16px}h2{font-size:clamp(1.65rem,3vw,2.45rem);line-height:1.15;margin:.2rem 0 1rem}h3{margin:.3rem 0}.eyebrow{text-transform:uppercase;letter-spacing:.09em;color:var(--blue);font-weight:800;font-size:.78rem}.hero{padding:48px 36px;background:linear-gradient(135deg,#fff 45%,#e3f0ef)}.hero h2{font-size:clamp(2rem,5vw,4.3rem)}
+    .question,.prompt,.warning,.definition{padding:15px 17px;border-radius:10px;margin:14px 0}.question{background:#fff3cd;border-left:6px solid var(--gold);font-size:1.12rem;font-weight:650}.prompt{background:#e8f1f3;border-left:6px solid var(--blue)}.warning{background:#fce9e3;border-left:6px solid var(--orange)}.definition{background:#eeeafd;border-left:6px solid var(--violet)}
+    .procedure{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.procedure span{background:#e8f1f3;border:1px solid #b7ced4;border-radius:999px;padding:8px 12px;font-weight:700}.procedure span:not(:last-child)::after{content:"  →";color:var(--blue)}
+    button{border:2px solid var(--blue);border-radius:8px;background:var(--blue);color:#fff;padding:9px 13px;font:inherit;font-weight:750;cursor:pointer}button.secondary{background:#fff;color:var(--blue)}button:focus{outline:3px solid #f2c14e;outline-offset:2px}
+    .equation{font:700 1.18rem/1.5 Georgia,serif;text-align:center;padding:11px;background:#f5f6f8;border-radius:8px}.important{font-size:1.2rem;text-align:center;font-weight:850;border:3px solid var(--orange);padding:14px;border-radius:10px}
+    [hidden]{display:none!important}@media(max-width:1150px){aside{position:static;width:auto}nav{grid-template-columns:1fr 1fr}main{margin:0;padding:16px}section{padding:20px}}@media print{aside,.skip-link,button{display:none!important}main{margin:0;max-width:none;padding:0}section{box-shadow:none;break-inside:avoid}}
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <aside>
+    <h1>TF-IDF</h1><p>Term Frequency-Inverse Document Frequency</p>
+    <nav aria-label="Secciones">
+      <a href="#inicio">¿Qué es TF-IDF?</a>
+      <a href="#tf">Term Frequency</a>
+      <a href="#idf">Inverse Document Frequency</a>
+      <a href="#combinacion">Combinación TF-IDF</a>
+      <a href="#aplicaciones">Aplicaciones</a>
+      <a href="#justificacion">Justificación matemática</a>
+      <a href="#referencias">Referencias</a>
+    </nav>
+  </aside>
+  <main id="contenido">
+    <section id="inicio" class="hero">
+      <div class="eyebrow">PLN · 2026</div>
+      <h2>TF-IDF</h2>
+      <div class="question">¿Cómo podemos identificar qué palabras son más importantes en un documento?</div>
+    </section>
+
+    <section id="definicion">
+      <h2>¿Qué es TF-IDF?</h2>
+      <div class="definition">
+        <strong>TF-IDF (Term Frequency-Inverse Document Frequency):</strong> Es una técnica de ponderación que refleja la importancia de una palabra en un documento dentro de una colección. Combina la frecuencia de la palabra en el documento con su rareza en toda la colección.
+      </div>
+      <div class="important">TF-IDF ayuda a resaltar palabras que son distintivas de un documento específico.</div>
+    </section>
+
+    <section id="tf">
+      <div class="eyebrow">Term Frequency (TF)</div>
+      <h2>Frecuencia del término</h2>
+      <div class="definition">
+        <strong>TF:</strong> Mide qué tan frecuente es una palabra en un documento específico.
+      </div>
+      <div class="equation">TF(t, d) = (Número de veces que aparece t en d) / (Total de palabras en d)</div>
+      <div class="prompt">
+        <strong>Ejemplo:</strong><br>
+        Documento: "el gato gato"<br>
+        Longitud: 3 palabras<br>
+        TF("gato") = 2/3 = 0.67
+      </div>
+      <div class="warning">
+        El TF por sí solo favorece palabras comunes que aparecen muchas veces pero no son necesariamente importantes.
+      </div>
+    </section>
+
+    <section id="idf">
+      <div class="eyebrow">Inverse Document Frequency (IDF)</div>
+      <h2>Frecuencia inversa del documento</h2>
+      <div class="definition">
+        <strong>IDF:</strong> Mide qué tan rara es una palabra en toda la colección de documentos. Palabras que aparecen en muchos documentos tienen IDF bajo, mientras que palabras raras tienen IDF alto.
+      </div>
+      <div class="equation">IDF(t) = log(N / df(t))</div>
+      <p>Donde N = total de documentos y df(t) = número de documentos que contienen t.</p>
+      <div class="prompt">
+        <strong>Ejemplo:</strong><br>
+        Corpus: 100 documentos<br>
+        "el" aparece en 95 documentos → IDF bajo<br>
+        "gato" aparece en 5 documentos → IDF alto
+      </div>
+    </section>
+
+    <section id="combinacion">
+      <div class="eyebrow">Combinación TF-IDF</div>
+      <h2>La fórmula completa</h2>
+      <div class="equation">TF-IDF(t, d) = TF(t, d) × IDF(t)</div>
+      <div class="definition">
+        El resultado es alto cuando la palabra aparece muchas veces en el documento (TF alto) pero es rara en el corpus (IDF alto).
+      </div>
+      <div class="important">
+        Las palabras que ayudan a distinguir un documento obtienen puntuaciones altas. Las palabras comunes en todo el corpus obtienen puntuaciones bajas.
+      </div>
+    </section>
+
+    <section id="ventajas">
+      <div class="eyebrow">Ventajas sobre BoW</div>
+      <h2>¿Por qué TF-IDF es mejor?</h2>
+      <ul>
+        <li><strong>Reduce el impacto de stopwords:</strong> Palabras como "el", "la" tienen IDF bajo</li>
+        <li><strong>Resalta palabras distintivas:</strong> Términos específicos del documento tienen alto TF-IDF</li>
+        <li><strong>Mejor para recuperación de información:</strong> Documentos similares comparten palabras con TF-IDF alto</li>
+        <li><strong>Normalización:</strong> Documentos de diferentes longitudes son comparables</li>
+      </ul>
+    </section>
+
+    <section id="aplicaciones">
+      <div class="eyebrow">Aplicaciones</div>
+      <h2>¿Dónde se usa TF-IDF?</h2>
+      <ul>
+        <li><strong>Búsqueda de información:</strong> Ranking de documentos por relevancia</li>
+        <li><strong>Clasificación de texto:</strong> Features para clasificadores</li>
+        <li><strong>Clustering:</strong> Agrupar documentos similares</li>
+        <li><strong>Resumen automático:</strong> Identificar oraciones importantes</li>
+        <li><strong>Sistemas de recomendación:</strong> Basado en contenido</li>
+      </ul>
+    </section>
+
+    <section id="justificacion">
+      <div class="eyebrow">Justificación Matemática</div>
+      <h2>¿Por qué funciona TF-IDF?</h2>
+      <div class="definition">
+        <strong>Teoría de la información:</strong> TF-IDF se fundamenta en el concepto de que la información de un término es inversamente proporcional a su probabilidad de ocurrencia. Los términos más informativos son los que aparecen con baja frecuencia pero alta discriminación.
+      </div>
+      
+      <h3>Propiedad logarítmica del IDF</h3>
+      <div class="equation">IDF(t) = log(N / df(t)) = log(N) - log(df(t))</div>
+      <p>El logaritmo suaviza la escala de valores. Sin el log, términos que aparecen en muy pocos documentos tendrían valores extremadamente altos, causando inestabilidad numérica. El log transforma una escala exponencial en una lineal.</p>
+      
+      <h3>Interpretación probabilística</h3>
+      <div class="equation">IDF(t) ≈ -log(P(t))</div>
+      <p>Donde P(t) es la probabilidad de que un documento contenga el término t. Esto conecta TF-IDF con la teoría de la información de Shannon: el valor de información de un evento es inversamente proporcional a su probabilidad.</p>
+      
+      <h3>Análisis de sensibilidad</h3>
+      <p>Para un término t con frecuencia f en documento d de longitud L:</p>
+      <div class="equation">∂(TF-IDF)/∂f = IDF(t) / L</div>
+      <p>La sensibilidad de TF-IDF respecto a la frecuencia del término es constante y proporcional al IDF. Esto significa que en documentos donde el término es raro (IDF alto), cada aparición adicional contribuye más al score.</p>
+      
+      <h3>Normalización y escala</h3>
+      <p>TF normaliza por la longitud del documento para evitar que documentos largos dominen. IDF escala por la rareza del término en el corpus. La combinación log(N/df) garantiza que:</p>
+      <ul>
+        <li>Si df(t) = N (término en todos los docs): IDF = log(1) = 0</li>
+        <li>Si df(t) = 1 (término en un solo doc): IDF = log(N)</li>
+        <li>El rango de IDF es [0, log(N)]</li>
+      </ul>
+      
+      <h3>Variaciones matemáticas</h3>
+      <div class="prompt">
+        <strong>TF-IDF con suavizado:</strong><br>
+        IDF(t) = log((N + 1) / (df(t) + 1)) + 1<br><br>
+        Esta variación evita división por cero y suaviza valores extremos.
+      </div>
+    </section>
+
+    <section id="referencias">
+      <div class="eyebrow">Referencias</div>
+      <h2>Fuentes consultadas</h2>
+      <ul>
+        <li>Manning, C. D., Raghavan, P., & Schütze, H. (2008). <em>Introduction to Information Retrieval</em>. Cambridge University Press. Capítulo 6.</li>
+        <li>Sparck Jones, K. (1972). "A statistical interpretation of term specificity and its application in retrieval". <em>Journal of Documentation</em>, 28(1), 11-21.</li>
+        <li>Salton, G., & Buckley, C. (1988). "Term-weighting approaches in automatic text retrieval". <em>Information Processing & Management</em>, 24(5), 513-523.</li>
+        <li>Robertson, S. (2004). "Understanding inverse document frequency: On theoretical arguments for IDF". <em>Journal of Documentation</em>, 60(5), 503-520.</li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>
