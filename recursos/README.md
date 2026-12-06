@@ -17,10 +17,10 @@ Material de presentación de las clases:
 - `Razonamiento Profundo.pdf` - Temas avanzados de razonamiento
 
 ### 📄 articulos/
-Papers y artículos científicos fundamentales (por agregar)
+Papers y artículos científicos fundamentales
 
 ### 📊 datasets/
-Conjuntos de datos de ejemplo para reproducir los notebooks (por agregar)
+Conjuntos de datos de ejemplo para reproducir los códigos
 
 ## Recursos Externos Recomendados
 
@@ -38,4 +38,3 @@ Conjuntos de datos de ejemplo para reproducir los notebooks (por agregar)
 ### Papers Fundamentales
 - Vaswani et al. (2017). "Attention is All You Need"
 - Mikolov et al. (2013). "Efficient Estimation of Word Representations in Vector Space"
-- Devlin et al. (2019). "BERT: Pre-training of Deep Bidirectional Transformers"
