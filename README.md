@@ -46,7 +46,7 @@ Para ejecutar localmente:
 jupyter notebook
 ```
 
-También pueden abrirse los notebooks directamente en Google Colab. Si un cuaderno solicita paquetes adicionales, la dependencia debe quedar registrada en `requirements.txt`.
+También pueden abrirse los notebooks directamente en Google Colab.
 
 ## Reproducibilidad
 
